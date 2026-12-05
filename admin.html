@@ -1,0 +1,3494 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101015">
+  <meta name="description" content="TanJi 碳吉官網內容管理後台">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="管理後台｜TanJi 碳吉">
+  <meta property="og:description" content="TanJi 碳吉官網內容管理後台">
+  <title>管理後台｜TanJi 碳吉</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2718%27 fill=%27%23b5a0ff%27/%3E%3Ctext x=%2714%27 y=%2744%27 font-size=%2734%27 font-family=%27Arial%27 font-weight=%27700%27 fill=%27%23101015%27%3Etj%3C/text%3E%3C/svg%3E">
+  <!-- 優先載入儲存庫內建 DOMPurify；若離線預覽不存在，腳本內亦提供安全清理備援 -->
+  <script defer src="./assets/vendor/purify.min.js"></script>
+  <style>
+    /* =========================================================
+       TanJi 碳吉管理後台：深色紫系設計系統與響應式排版
+       ========================================================= */
+    :root {
+      color-scheme: dark;
+      --bg: #101015;
+      --bg-elev: #15131d;
+      --panel: #1a1824;
+      --panel-hover: #221e30;
+      --purple: #b5a0ff;
+      --purple-light: #d6c8ff;
+      --purple-soft: rgba(181, 160, 255, 0.14);
+      --purple-border: rgba(181, 160, 255, 0.36);
+      --ink: #f5f3fa;
+      --muted: #ada7bd;
+      --line: rgba(255, 255, 255, 0.11);
+      --ok: #8de6b6;
+      --warn: #f0cc8b;
+      --danger: #f3a6ad;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --width: 1240px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 85% -10%, rgba(124, 92, 210, 0.14), transparent 45%), var(--bg);
+      color: var(--ink);
+      font: 16px/1.75 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: 0.45; }
+    img { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3, h4, p, figure { margin: 0; }
+    [hidden] { display: none !important; }
+    ::selection { background: var(--purple); color: #14101f; }
+    :focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+
+    .container {
+      width: min(var(--width), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* 頁首工具列 */
+    .admin-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(18, 16, 26, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .admin-header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-block: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #c6b6ff, #8c72e8);
+      color: #14101f;
+      font-weight: 800;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      letter-spacing: -0.04em;
+    }
+    .brand-block h1 {
+      font-size: 19px;
+      font-weight: 650;
+      line-height: 1.3;
+    }
+    .brand-block p {
+      font-size: 13px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 按鈕系統 */
+    .btn, .small-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink);
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+      white-space: nowrap;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 9px 18px;
+      font-size: 15px;
+      font-weight: 550;
+    }
+    .btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--purple-border);
+      transform: translateY(-1px);
+    }
+    .btn.primary {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #14101f;
+      font-weight: 650;
+    }
+    .btn.primary:hover:not(:disabled) {
+      background: var(--purple-light);
+      border-color: var(--purple-light);
+    }
+    .btn.subtle {
+      background: var(--purple-soft);
+      border-color: var(--purple-border);
+      color: var(--purple-light);
+    }
+    .btn.danger, .small-btn.danger {
+      color: var(--danger);
+      border-color: rgba(243, 166, 173, 0.35);
+    }
+    .btn.danger:hover:not(:disabled), .small-btn.danger:hover:not(:disabled) {
+      background: rgba(243, 166, 173, 0.12);
+    }
+    .small-btn {
+      border-radius: 10px;
+      min-height: 40px;
+      padding: 6px 13px;
+      font-size: 14px;
+      color: #dad3eb;
+    }
+    .small-btn:hover:not(:disabled) {
+      border-color: var(--purple);
+      color: var(--purple-light);
+      background: var(--purple-soft);
+    }
+    .small-btn.active {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: var(--purple-light);
+    }
+
+    /* 狀態標籤 */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+    }
+    .status-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+    .status-pill.dirty {
+      color: var(--warn);
+      border-color: rgba(240, 204, 139, 0.38);
+      background: rgba(240, 204, 139, 0.08);
+    }
+    .status-pill.dirty .dot { background: var(--warn); }
+    .status-pill.demo {
+      color: var(--purple-light);
+      border-color: var(--purple-border);
+      background: var(--purple-soft);
+    }
+    .status-pill.demo .dot { background: var(--purple); }
+
+    /* 主內容與訊息列 */
+    .admin-main { padding-block: 26px 72px; }
+    .admin-banner {
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--purple-border);
+      background: rgba(181, 160, 255, 0.08);
+      color: #ded6f4;
+      font-size: 15px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      overflow-wrap: anywhere;
+    }
+    .admin-banner.error {
+      border-color: rgba(243, 166, 173, 0.45);
+      background: rgba(243, 166, 173, 0.09);
+      color: #f9d1d5;
+    }
+    .admin-banner.ok {
+      border-color: rgba(141, 230, 182, 0.4);
+      background: rgba(141, 230, 182, 0.08);
+      color: #d6f7e5;
+    }
+
+    /* 登入畫面 */
+    .login-panel {
+      max-width: 580px;
+      margin: 40px auto;
+      padding: 36px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(155deg, #1f1b2d, #16141f);
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--purple);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .login-panel h2 { font-size: 28px; font-weight: 650; line-height: 1.4; }
+    .login-panel p { color: var(--muted); margin-top: 14px; font-size: 15px; line-height: 1.9; }
+    .login-email { color: var(--purple-light); font-weight: 600; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 22px; }
+
+    /* 左右佈局與分組側邊欄 */
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .admin-sidebar {
+      position: sticky;
+      top: 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+    }
+    .nav-group-title {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8f86a6;
+      font-weight: 700;
+      padding: 0 10px 6px;
+    }
+    .nav-group { display: flex; flex-direction: column; gap: 4px; }
+    .admin-tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--muted);
+      font-size: 15px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .admin-tab:hover { background: rgba(255, 255, 255, 0.05); color: var(--ink); }
+    .admin-tab[aria-pressed="true"] {
+      background: var(--purple-soft);
+      border-color: var(--purple-border);
+      color: var(--purple-light);
+      font-weight: 600;
+    }
+    .tab-count {
+      font-size: 12px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--muted);
+    }
+    .admin-tab[aria-pressed="true"] .tab-count {
+      background: rgba(181, 160, 255, 0.25);
+      color: #fff;
+    }
+
+    /* 面板通用結構 */
+    .admin-panel { min-width: 0; }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .panel-head h2 { font-size: 25px; font-weight: 650; line-height: 1.3; }
+    .panel-head p { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+    /* 數據卡與區塊卡 */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .summary-card {
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+    .summary-card strong {
+      display: block;
+      font-size: 30px;
+      line-height: 1.25;
+      color: var(--purple-light);
+      font-weight: 700;
+    }
+    .summary-card span {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .card-box {
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      margin-bottom: 18px;
+    }
+    .card-box.accent {
+      background: linear-gradient(135deg, rgba(181, 160, 255, 0.09), rgba(26, 24, 36, 0.95));
+      border-color: var(--purple-border);
+    }
+    .card-box h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+    .card-box p, .card-box li { font-size: 15px; color: var(--muted); line-height: 1.85; }
+    .card-box ol { margin: 8px 0 12px; padding-left: 22px; }
+    .help-text { font-size: 13px; color: #9c93b2; line-height: 1.75; margin-top: 10px; }
+
+    /* 搜尋列與清單項目 */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .filter-bar input[type="search"] { flex: 1 1 240px; }
+    .filter-bar select { flex: 0 0 160px; }
+    .record-list { display: flex; flex-direction: column; gap: 12px; }
+    .record-item {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .record-item:hover { border-color: var(--purple-border); background: var(--panel-hover); }
+    .record-item h3 { font-size: 17px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+    .record-meta { font-size: 13px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+    .record-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 8px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      vertical-align: middle;
+    }
+    .badge.published { color: var(--purple-light); border-color: var(--purple-border); background: var(--purple-soft); }
+    .badge.draft { color: var(--warn); border-color: rgba(240, 204, 139, 0.35); background: rgba(240, 204, 139, 0.08); }
+    .badge.archived { color: var(--danger); border-color: rgba(243, 166, 173, 0.35); background: rgba(243, 166, 173, 0.08); }
+    .badge.new { color: var(--ok); border-color: rgba(141, 230, 182, 0.4); background: rgba(141, 230, 182, 0.1); }
+    .empty-state {
+      padding: 36px 24px;
+      text-align: center;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* 表單元素 */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .field { display: block; min-width: 0; }
+    .field.wide { grid-column: 1 / -1; }
+    .field > span {
+      display: block;
+      font-size: 14px;
+      font-weight: 550;
+      color: #d6cfe8;
+      margin-bottom: 6px;
+    }
+    .field small {
+      display: block;
+      font-size: 13px;
+      color: #9b92b0;
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    input[type="number"],
+    input[type="date"],
+    input[type="datetime-local"],
+    input[type="search"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #100e17;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    textarea { min-height: 98px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--purple); outline: none; }
+    .input-with-btn { display: flex; gap: 8px; align-items: stretch; }
+    .input-with-btn input { flex: 1; min-width: 0; }
+    .check-field {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      color: #d6cfe8;
+      padding-block: 6px;
+      cursor: pointer;
+    }
+    .check-field input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--purple);
+      flex-shrink: 0;
+    }
+    .form-error { color: var(--danger); font-size: 14px; margin-top: 12px; min-height: 1.2em; }
+
+    /* 對話框系統（全面取代原生 alert / confirm / prompt） */
+    dialog.dialog {
+      padding: 0;
+      border: 1px solid rgba(181, 160, 255, 0.35);
+      border-radius: 18px;
+      background: #171421;
+      color: var(--ink);
+      width: min(820px, calc(100% - 28px));
+      max-height: 92dvh;
+      overflow: auto;
+      box-shadow: var(--shadow);
+    }
+    dialog.dialog.wide { width: min(1120px, calc(100% - 28px)); }
+    dialog.dialog.narrow { width: min(520px, calc(100% - 28px)); }
+    dialog.dialog::backdrop { background: rgba(7, 5, 13, 0.78); backdrop-filter: blur(5px); }
+    .dialog-head {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 24px;
+      background: rgba(23, 20, 33, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+    .dialog-head h2 { font-size: 20px; font-weight: 650; }
+    .close-dialog {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+    }
+    .close-dialog:hover { border-color: var(--purple); color: var(--ink); }
+    .dialog-body { padding: 24px; }
+    .dialog-footer {
+      position: sticky;
+      bottom: 0;
+      z-index: 4;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 16px 24px;
+      background: rgba(23, 20, 33, 0.96);
+      border-top: 1px solid var(--line);
+    }
+
+    /* 碳吉筆記富文字編輯器 */
+    .editor-lang-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 22px 0 10px;
+    }
+    .editor-lang-tabs { display: flex; gap: 8px; }
+    .word-count { font-size: 13px; color: var(--muted); }
+    .rich-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-bottom: 0;
+      border-radius: 12px 12px 0 0;
+      background: #211d30;
+    }
+    .rich-toolbar .tb-sep {
+      width: 1px;
+      background: rgba(255, 255, 255, 0.14);
+      margin: 4px 3px;
+    }
+    .rich-toolbar button {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #151220;
+      color: #e4dcf5;
+      border-radius: 7px;
+      min-height: 36px;
+      padding: 4px 10px;
+      font-size: 13px;
+    }
+    .rich-toolbar button:hover { border-color: var(--purple); color: #fff; background: #29223d; }
+    .rich-editor {
+      min-height: 380px;
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 0 0 12px 12px;
+      background: #0f0d16;
+      outline: none;
+    }
+    .rich-editor:focus { border-color: var(--purple); }
+    .rich-editor figure.editor-selected,
+    .rich-editor table.editor-selected {
+      outline: 2px solid var(--purple);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+    .note-body { font-size: 17px; line-height: 1.95; overflow-wrap: anywhere; }
+    .note-body h2 { font-size: 25px; margin: 26px 0 12px; line-height: 1.5; }
+    .note-body h3 { font-size: 21px; margin: 22px 0 10px; line-height: 1.5; }
+    .note-body p { margin: 0 0 16px; }
+    .note-body blockquote {
+      border-left: 3px solid var(--purple);
+      margin: 18px 0;
+      padding: 12px 18px;
+      background: rgba(181, 160, 255, 0.08);
+      border-radius: 0 10px 10px 0;
+    }
+    .note-body table {
+      border-collapse: collapse;
+      width: 100%;
+      display: block;
+      overflow-x: auto;
+      margin-block: 20px;
+    }
+    .note-body th, .note-body td {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      min-width: 100px;
+      height: 44px;
+      padding: 9px 12px;
+    }
+    .note-body th { background: rgba(181, 160, 255, 0.14); }
+    .note-body figure { margin: 20px auto; max-width: 100%; }
+    .note-body img, .note-body video {
+      max-width: 100%;
+      max-height: 460px;
+      margin-inline: auto;
+      border-radius: 10px;
+    }
+    .note-body iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
+    .note-body figcaption { font-size: 14px; color: var(--muted); text-align: center; min-height: 26px; margin-top: 8px; }
+    .note-body figure > a { display: block; text-align: center; font-size: 13px; color: var(--purple-light); margin-top: 4px; }
+    .note-body a { color: var(--purple-light); text-decoration: underline; }
+    .note-news-fields {
+      border: 1px solid var(--purple-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 20px;
+    }
+    .note-news-fields legend { padding: 0 8px; color: var(--purple-light); font-weight: 600; }
+    .note-source {
+      border-left: 3px solid var(--purple);
+      background: rgba(181, 160, 255, 0.09);
+      padding: 18px 20px;
+      border-radius: 0 12px 12px 0;
+      margin: 20px 0;
+    }
+
+    /* 媒體庫格狀卡片 */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .media-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--panel);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .media-thumb {
+      width: 100%;
+      height: 150px;
+      object-fit: contain;
+      background: #100e17;
+      border-radius: 10px;
+    }
+    .video-thumb {
+      width: 100%;
+      height: 150px;
+      border-radius: 10px;
+      background: #100e17;
+      display: grid;
+      place-items: center;
+      color: var(--purple-light);
+      font-weight: 600;
+    }
+    .media-card h3 { font-size: 15px; overflow-wrap: anywhere; }
+    .media-card p { font-size: 13px; color: var(--muted); }
+
+    /* 電子報預覽框架 */
+    .week-frame {
+      display: block;
+      width: 100%;
+      height: 62vh;
+      min-height: 420px;
+      border: 1px solid var(--purple-border);
+      border-radius: 14px;
+      background: #0d0b12;
+      margin-top: 14px;
+    }
+
+    /* Toast 提示 */
+    .toast-host {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: min(420px, calc(100% - 32px));
+    }
+    .toast {
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: #241f35;
+      border: 1px solid var(--purple-border);
+      color: #f3eeff;
+      font-size: 14px;
+      box-shadow: var(--shadow);
+      animation: toastIn 0.2s ease-out;
+    }
+    .toast.error { border-color: rgba(243, 166, 173, 0.6); background: #2d1c23; color: #ffd9dd; }
+    .toast.ok { border-color: rgba(141, 230, 182, 0.55); background: #192924; color: #d8fae8; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 響應式斷點 */
+    @media (max-width: 980px) {
+      .admin-layout { grid-template-columns: 1fr; }
+      .admin-sidebar {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .nav-group-title { display: none; }
+      .nav-group { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+      .admin-tab { width: auto; }
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 28px); }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.wide { grid-column: auto; }
+      .record-item { grid-template-columns: 1fr; }
+      .media-grid { grid-template-columns: 1fr; }
+      .login-panel { padding: 24px 20px; }
+      .dialog-body { padding: 18px 16px; }
+      .rich-editor { padding: 16px; min-height: 300px; }
+    }
+  </style>
+</head>
+<body class="admin-page">
+  <div id="admin-app">
+    <main class="container admin-main">
+      <h1>TanJi 碳吉管理後台</h1>
+      <p style="color:#ada7bd;margin-top:8px;">正在初始化後台介面與 Firebase 模組…</p>
+    </main>
+  </div>
+
+  <!-- 共用自訂彈窗（完全取代原生 alert / confirm / prompt） -->
+  <dialog id="editor-dialog" class="dialog" aria-label="編輯內容"></dialog>
+  <dialog id="note-editor" class="dialog wide" aria-label="碳吉筆記編輯器"></dialog>
+  <dialog id="note-preview" class="dialog wide" aria-label="文章預覽"></dialog>
+  <dialog id="media-picker" class="dialog wide" aria-label="選擇媒體"></dialog>
+  <dialog id="modal-dialog" class="dialog narrow" aria-label="系統對話框"></dialog>
+
+  <div id="toast-host" class="toast-host" aria-live="polite"></div>
+
+  <noscript>
+    <p class="container" style="padding:28px 0;">管理後台需要啟用 JavaScript 與網路連線。</p>
+  </noscript>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* =========================================================
+       1. 內建種子資料（離線底稿與防覆蓋保護）
+       ========================================================= */
+    const TANJI_SEED = {
+      settings: {
+        brand: 'TanJi',
+        nameZh: '碳吉',
+        introZh: '碳吉，探索永續解方的新創團隊。',
+        introEn: 'TanJi, a startup team exploring sustainability solutions.',
+        email: 'tanji2026@gmail.com',
+        youtube: '',
+        instagram: '',
+        threads: '',
+        founderName: 'Coco',
+        founderImage: '',
+        founderBioZh: '',
+        founderBioEn: '',
+        founderSummaryZh: '',
+        founderSummaryEn: '',
+        notesShareBase: '',
+        previewProjectId: 'tj1',
+        aboutZh: '碳吉以永續創新為方向，透過競賽作品與數位實作，關注氣候、金融與社會之間的連結。我們持續整理實作經驗，也歡迎不同領域的合作提案。',
+        aboutEn: 'TanJi explores sustainability innovation through competition projects and digital work, considering connections between climate, finance and society. We continue to develop our experience and welcome collaboration proposals.',
+        purpleZh: '紫色融合了熱情與行動的紅色，以及科技與智慧的藍色。對碳吉而言，它代表以科技與跨域思考，探索永續發展的實踐方式。',
+        purpleEn: 'Purple brings together the red of passion and action with the blue of technology and insight. For TanJi, it represents exploring practical approaches to sustainability through technology and interdisciplinary thinking.'
+      },
+      projects: [
+        { id: 'tj9', category: 'climate', titleZh: '三鶯永續行：AI 智慧交通公民共創平台', titleEn: 'SanYing Sustainable Mobility: AI Smart Traffic Citizen Co-creation Platform', descriptionZh: '以三鶯地區交通議題為題，結合 AI 分析與公民參與的網頁平台。', descriptionEn: 'A web platform exploring mobility in the SanYing area through AI analysis and citizen participation.', detailZh: '臺北聯合大學系統入圍決賽作品。結合 AI 交通數據分析與公民參與機制，為三鶯地區打造專屬的永續交通共創平台，推動地方淨零轉型。', detailEn: 'Finalist of the University System of Taipei competition. Integrates AI traffic analysis and civic participation to build a sustainable mobility co-creation platform.', url: 'https://tanji2026.github.io/sanying/', image: './assets/images/tj9.jpg', tagsZh: ['智慧城市', '交通分析', '公民科技', '永續'], tagsEn: ['Smart City', 'AI Traffic', 'Civic Tech', 'ESG'], year: '2026', order: 0, featured: false, visibility: 'published', archived: false },
+        { id: 'tj8', category: 'climate', titleZh: 'MycoTanji 仿生社區碳循環系統', titleEn: 'MycoTanji Biomimicry Local Carbon Cycle System', descriptionZh: '以真菌菌絲體的分解與養分循環機制為靈感，提出社區碳循環系統構想。', descriptionEn: 'A community carbon-cycle concept inspired by fungal mycelium, decomposition and nutrient cycling.', detailZh: '2026 台灣仿生設計競賽決賽作品。汲取真菌菌絲體分解與養分循環機制，打造社區微型碳循環生態系，推動 Nature Positive 增益自然之淨零轉型。', detailEn: '2026 Taiwan Biomimicry Design Challenge Finalist. Inspired by fungal mycelium decomposition and carbon cycling to build a community micro-carbon cycle ecosystem.', url: 'https://tanji2026.github.io/biomimicry/', image: './assets/images/tj8.jpg', tagsZh: ['仿生設計', '菌絲體', '碳循環', '永續發展'], tagsEn: ['Biomimicry', 'Mycelium', 'Carbon Cycle', 'SDGs'], year: '2026', order: 1, featured: false, visibility: 'published', archived: false },
+        { id: 'tj7', category: 'finance', titleZh: 'TanJi 淨零群募平台', titleEn: 'TanJi Net-Zero Crowdfunding Platform', descriptionZh: '結合綠色金融與群募機制，呈現永續提案、資金媒合與公眾參與的設計構想。', descriptionEn: 'A green finance and crowdfunding concept connecting sustainability proposals, financing and public participation.', detailZh: '教育部「臺灣能」永續能源實作競賽入圍作品。結合綠色金融與群募機制，為永續提案打造便利、透明的資金媒合與個人/企業碳抵換平台，引導大眾資金精準支持淨零轉型與氣候科技實踐。', detailEn: 'Shortlisted for the Taiwan "ENERGY" Competition. An innovative FinTech platform integrating green finance and crowdfunding to channel public capital into zero-carbon initiatives.', url: 'https://tanji2026.github.io/twenergy/', image: './assets/images/tj7.jpg', tagsZh: ['綠色金融', '群眾募資', '淨零', '金融科技'], tagsEn: ['Green Finance', 'Crowdfunding', 'Net-Zero', 'FinTech'], year: '2026', order: 2, featured: false, visibility: 'published', archived: false },
+        { id: 'tj6', category: 'climate', titleZh: '碳吉圈圈：在地微型循環網絡', titleEn: 'TanJi Loop: Local Micro-Circular Network', descriptionZh: '結合微型感測與掃碼點收設計，探索社區咖啡渣、落葉等有機資源的循環利用。', descriptionEn: 'Exploring community reuse of coffee grounds, leaves and other organic resources through sensing and QR-based collection design.', detailZh: '新北青年氣候行動徵件入圍作品。結合 MycoNode 微型感測模組（ESP32主控）與 O2O 掃碼打卡，將社區咖啡渣與落葉依黃金碳氮比轉化為有機黑金土，打造零門檻的循環生態系。', detailEn: 'An innovative circular economy initiative matching golden carbon-to-nitrogen ratios. It integrates MycoNode sensors (ESP32) and O2O QR scanning to upcycle local coffee grounds and leaves into organic soil.', url: 'https://tanji2026.github.io/tanji-loop/', image: './assets/images/tj6.jpg', tagsZh: ['循環經濟', '微型感測', '掃碼點收', 'Firebase'], tagsEn: ['Circular Economy', 'IoT Sensors', 'O2O Check-in', 'Firebase'], year: '2026', order: 3, featured: false, visibility: 'published', archived: false },
+        { id: 'tj5', category: 'learning', titleZh: '三峽職人：手路尋蹤', titleEn: 'Sanxia Artisan Quest', descriptionZh: '結合職人性格測驗與三峽在地文化的互動網頁，串聯線上問答與地方體驗。', descriptionEn: 'An interactive web experience connecting artisan personality questions, Sanxia culture and local experiences.', detailZh: '結合MBTI與在地職人的互動式網頁測驗。透過五感問答為玩家分析專屬職人屬性，並引導至三峽老街的實體工作室進行線下體驗，推動地方創生。', detailEn: 'An interactive web test combining MBTI and local artisans. It analyzes players\' artisan attributes through sensory questions and guides them to physical workshops in Sanxia Old Street for offline experiences, promoting regional revitalization.', url: 'https://tanji2026.github.io/sanxia/', image: './assets/images/tj5.jpg', tagsZh: ['遊戲化', '地方創生', '文化傳承', '性格測驗'], tagsEn: ['Gamification', 'Local Revitalization', 'Cultural Heritage', 'MBTI'], year: '2026', order: 4, featured: false, visibility: 'published', archived: false },
+        { id: 'tj4', category: 'finance', titleZh: '碳吉：企業綠色融資暨碳管理平台', titleEn: 'TanJi: Green Financing & Carbon Mgmt Platform', descriptionZh: '企業綠色融資與碳排管理的概念驗證作品，呈現碳排計算、歷史清冊與資料管理流程。', descriptionEn: 'A proof-of-concept for green finance and carbon management, presenting calculation, inventory records and data workflows.', detailZh: '專為企業設計的綠色融資與碳排管理儀表板 (PoC 模擬環境)。特色為深度整合 AWS 雲端服務 (Lambda & DynamoDB)，實現即時碳排運算與歷史清冊數據庫管理。', detailEn: 'A green financing and carbon management dashboard (PoC). Deeply integrates AWS cloud services (Lambda & DynamoDB) for real-time calculation and database management.', url: 'https://tanji2026.github.io/smartcarbon/', image: './assets/images/tj4.jpg', tagsZh: ['雲端應用', '金融科技', '碳排計算', '概念驗證'], tagsEn: ['AWS Cloud', 'FinTech', 'Carbon Calc', 'PoC'], year: '2026', order: 5, featured: true, visibility: 'draft', archived: false },
+        { id: 'tj3', category: 'learning', titleZh: '碳吉：CCUS 淨零決策模擬器', titleEn: 'TanJi: CCUS Net Zero Simulator', descriptionZh: '透過多人角色分工與即時互動，將碳捕捉、利用與封存議題轉化為決策模擬體驗。', descriptionEn: 'A decision simulation using multiplayer roles and real-time interaction to explore carbon capture, utilization and storage.', detailZh: '自行開發之多人連線網頁模擬器。運用 Firebase 與 AI 技術，建置「角色分權」與「即時戰情室」，將嚴肅的負碳技術轉化為互動策略遊戲。', detailEn: 'Self-developed multiplayer web simulator. Uses Firebase and AI to build "role-based locking" and "real-time war room", transforming negative carbon tech into an interactive strategy game.', url: 'https://tanji2026.github.io/ccus/', image: './assets/images/tj3.jpg', tagsZh: ['互動教育', '碳捕捉與封存', '遊戲化', '人工智慧'], tagsEn: ['EdTech', 'CCUS', 'Gamification', 'AI'], year: '2026', order: 6, featured: true, visibility: 'published', archived: false },
+        { id: 'tj1', category: 'climate', titleZh: '碳吉：社區微氣候韌性決策平台', titleEn: 'TanJi: Micro-climate Resilience Platform', descriptionZh: '結合地理資訊風險快篩與自然解方選項，呈現社區微氣候調適的決策思考。', descriptionEn: 'Exploring community microclimate adaptation through spatial risk screening and nature-based solution options.', detailZh: '結合 GIS 風險快篩與 NbS 自然解方選物的決策平台。能指認熱點、模擬降溫效益，協助社區落實氣候韌性。', detailEn: 'A decision platform combining GIS risk screening and NbS selection. It identifies hotspots and simulates cooling benefits to help communities implement climate resilience.', url: 'https://tanji2026.github.io/nbs/', image: './assets/images/tj1.jpg', tagsZh: ['氣候科技', '地理資訊', '自然解方'], tagsEn: ['Climate Tech', 'GIS', 'NbS'], year: '2026', order: 7, featured: true, visibility: 'published', archived: false },
+        { id: 'tj2', category: 'climate', titleZh: '碳吉：低碳改造讓社區碳吉', titleEn: 'TanJi: Low-Carbon Renovation', descriptionZh: '以社區管委會為對象，設計智慧自評與申請文件生成流程的數位助理。', descriptionEn: 'A digital assistant concept for community management committees, with self-assessment and application-document workflows.', detailZh: '針對管委會開發的數位助理。具備「智慧自評」與「文件自動生成」引擎，解決複雜法規痛點，一鍵產出申請書。', detailEn: 'A digital assistant for management committees. Features "Smart Self-Assessment" and "Auto-Doc Generation" engines to solve complex regulatory pain points.', url: 'https://tanji2026.github.io/livinglab/', image: './assets/images/tj2.jpg', tagsZh: ['公共服務科技', '流程管理', '行政自動化'], tagsEn: ['GovTech', 'PLM', 'Admin Automation'], year: '2026', order: 8, featured: false, visibility: 'draft', archived: false }
+      ],
+      awards: [
+        { id: 'award-2', titleZh: '氣候變遷創意實作競賽', titleEn: 'Climate Change Creative Practice Competition', organizerZh: '教育部 / 交通部中央氣象署', organizerEn: 'MOE / CWA', resultZh: '氣候應用特別獎', resultEn: 'Special Award', projectId: 'tj1', year: '2026', date: '2026-06-05', url: 'https://climatechange.moe.edu.tw/Climate/CompetitionAnnouncementList#', image: '', winner: true, order: 0, visibility: 'published', archived: false },
+        { id: 'award-5', titleZh: '第二屆 CCUS 創意教案徵選活動', titleEn: '2nd CCUS Creative Lesson Plan Selection', organizerZh: '中央大學 / CCUS科學教育推廣計畫', organizerEn: 'National Central University / CCUS Science Education Promotion Program', resultZh: '優等獎', resultEn: 'Excellence Award', projectId: 'tj3', year: '2026', date: '2026-06-22', url: 'https://ccsu.erigance.com/%e5%85%a8%e9%83%a8%e6%95%99%e6%a1%88/115-%e5%b9%b4%e5%ba%a6%e7%ac%ac%e4%ba%8c%e5%b1%86-ccus-%e5%89%b5%e6%84%8f%e6%95%99%e6%a1%88%e5%be%b5%e9%81%b8%e6%b4%bb%e5%8b%95-%e7%8d%b2%e7%8d%8e%e7%b5%90%e6%9e%9c%e5%85%ac%e5%91%8a/', image: '', winner: true, order: 1, visibility: 'published', archived: false },
+        { id: 'award-6', titleZh: '臺灣「能」- 永續能源創意實作競賽', titleEn: 'Taiwan "ENERGY" Sustainable Energy Creative Practice Competition', organizerZh: '教育部 / 國立科學工藝博物館', organizerEn: 'MOE / National Science and Technology Museum', resultZh: '晉級複賽', resultEn: 'Semi-Finals', projectId: 'tj7', year: '2026', date: '2026-07-17', url: 'https://twenergy.tw/UploadFile/News/20260717142521/%E8%A4%87%E8%B3%BD%E5%85%A5%E9%81%B8%E5%90%8D%E5%96%AE_%E5%A4%A7%E5%B0%88%E6%B7%A8%E9%9B%B6%E5%89%B5%E6%96%B0%E4%BC%81%E5%8A%83%E7%B5%84.pdf', image: '', winner: false, order: 2, visibility: 'published', archived: false },
+        { id: 'award-9', titleZh: '第四屆 北聯大U-STEP永續行動獎', titleEn: '4th USTP U-STEP Sustainability Action Award', organizerZh: '臺北聯合大學系統', organizerEn: 'University System of Taipei', resultZh: '入圍決賽', resultEn: 'Finals', projectId: 'tj9', year: '2026', date: '2026-09-11', url: 'https://ustp.ntpu.edu.tw/info/6/method/186', image: '', winner: false, order: 3, visibility: 'published', archived: false },
+        { id: 'award-7', titleZh: '2026 台灣仿生設計競賽', titleEn: '2026 Taiwan Biomimicry Design Challenge', organizerZh: '台灣仿生科技發展協會 / 新北市政府', organizerEn: 'Biomimicry Taiwan / NTPC', resultZh: '晉級決賽', resultEn: 'Finals', projectId: 'tj8', year: '2026', date: '2026-07-20', url: '', image: '', winner: false, order: 4, visibility: 'published', archived: false },
+        { id: 'award-4', titleZh: '2026 Impact Star 青年影響力啟動賽', titleEn: '2026 Impact Star Youth Influence Competition', organizerZh: '新北市政府青年局', organizerEn: 'NTPC Youth Dept.', resultZh: '晉級複賽', resultEn: 'Semi-Finals', projectId: 'tj5', year: '2026', date: '2026-07-03', url: '', image: '', winner: false, order: 5, visibility: 'published', archived: false },
+        { id: 'award-1', titleZh: '2026 新北市青年氣候行動徵件', titleEn: '2026 New Taipei City Youth Climate Action Campaign', organizerZh: '新北市政府 / 環保局', organizerEn: 'New Taipei City Government / EPB', resultZh: '進入決選', resultEn: 'Shortlisted for Finals', projectId: 'tj6', year: '2026', date: '2026-07-01', url: 'https://ntpcyouthforum.org/open-call/#Selected', image: '', winner: false, order: 6, visibility: 'published', archived: false },
+        { id: 'award-3', titleZh: '2026 IASE 影響力創新獎', titleEn: '2026 IASE Impact Innovation Award', organizerZh: 'IASE', organizerEn: 'IASE', resultZh: '入圍', resultEn: 'Shortlisted', projectId: 'tj5', year: '2026', date: '2026-04-30', url: 'https://iase.tw/announcements/shortlist-2026/', image: '', winner: false, order: 7, visibility: 'published', archived: false }
+      ],
+      news: [
+        { id: 'news-projects', titleZh: '競賽作品介紹整理', titleEn: 'Competition project collection', descriptionZh: '整理碳吉在氣候、綠色金融、循環經濟與互動教育等方向的九件作品。', descriptionEn: 'Explore nine TanJi projects spanning climate, green finance, circular economy and interactive education.', date: '2026-10-19', kind: 'project', projectId: '', order: 0, visibility: 'published', archived: false },
+        { id: 'news-award-9', titleZh: '第四屆 北聯大U-STEP永續行動獎｜入圍決賽', titleEn: '4th USTP U-STEP Sustainability Action Award | Finals', descriptionZh: '三鶯永續行：AI 智慧交通公民共創平台', descriptionEn: 'SanYing Sustainable Mobility: AI Smart Traffic Citizen Co-creation Platform', date: '2026-09-11', kind: 'competition', projectId: 'tj9', order: 1, visibility: 'published', archived: false },
+        { id: 'news-award-7', titleZh: '2026 台灣仿生設計競賽｜晉級決賽', titleEn: '2026 Taiwan Biomimicry Design Challenge | Finals', descriptionZh: 'MycoTanji 仿生社區碳循環系統', descriptionEn: 'MycoTanji Biomimicry Local Carbon Cycle System', date: '2026-07-20', kind: 'competition', projectId: 'tj8', order: 2, visibility: 'published', archived: false },
+        { id: 'news-award-6', titleZh: '臺灣「能」- 永續能源創意實作競賽｜晉級複賽', titleEn: 'Taiwan "ENERGY" Sustainable Energy Creative Practice Competition | Semi-Finals', descriptionZh: 'TanJi 淨零群募平台', descriptionEn: 'TanJi Net-Zero Crowdfunding Platform', date: '2026-07-17', kind: 'competition', projectId: 'tj7', order: 3, visibility: 'published', archived: false }
+      ],
+      topics: [
+        { id: 'climate', titleZh: '氣候與環境韌性', titleEn: 'Climate & environmental resilience', descriptionZh: '關注氣候風險、社區調適、自然解方與資源循環，思考數位工具能如何協助理解環境問題。', descriptionEn: 'Exploring climate risk, community adaptation, nature-based solutions and resource circulation, and how digital tools help make environmental questions understandable.', order: 0, visibility: 'published', archived: false },
+        { id: 'finance', titleZh: '永續金融與公正轉型', titleEn: 'Sustainable finance & just transition', descriptionZh: '關注淨零轉型中資源與機會的分配，以及不同群體取得轉型支持的條件。', descriptionEn: 'Considering the distribution of resources and opportunities in the net-zero transition, and the conditions that shape access to transition support.', order: 1, visibility: 'published', archived: false },
+        { id: 'fairness', titleZh: '金融可及性與公平待客', titleEn: 'Financial inclusion & fair treatment', descriptionZh: '探索金融服務如何回應不同群體的處境，並思考綠色與數位轉型中的服務落差。', descriptionEn: 'Exploring how financial services respond to different circumstances and the service gaps that may arise in green and digital transitions.', order: 2, visibility: 'published', archived: false },
+        { id: 'learning', titleZh: '互動教育與公眾參與', titleEn: 'Interactive learning & public participation', descriptionZh: '透過情境模擬、遊戲化與互動敘事，探索議題溝通與參與方式。', descriptionEn: 'Exploring communication and participation through scenarios, gamification and interactive storytelling.', order: 3, visibility: 'published', archived: false }
+      ]
+    };
+
+    const FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyDdbb0uwmnc_-5n37EuUbkS8neVVH9Wnpk',
+      authDomain: 'tanji-official-1219f.firebaseapp.com',
+      projectId: 'tanji-official-1219f',
+      storageBucket: 'tanji-official-1219f.firebasestorage.app',
+      messagingSenderId: '400066085092',
+      appId: '1:400066085092:web:b57fa1b31ddfaf652c2cf1',
+      measurementId: 'G-S4VKZQV7LJ'
+    };
+    const ADMIN_EMAIL = 'tanji2026@gmail.com';
+    const NEWSLETTER_ENDPOINT = 'https://asia-east1-tanji-official-1219f.cloudfunctions.net/newsletterAdmin';
+
+    /* =========================================================
+       2. 核心工具、驗證與防覆蓋機制（原 core.js）
+       ========================================================= */
+    const TYPES = ['projects', 'awards', 'news', 'topics'];
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const clone = v => JSON.parse(JSON.stringify(v));
+
+    function safeUrl(v, image = false) {
+      v = String(v || '').trim();
+      if (image && /^\.\/(assets|images)\/[a-zA-Z0-9_./-]+$/.test(v) && !v.includes('..')) return v;
+      try {
+        const u = new URL(v);
+        return u.protocol === 'https:' ? u.href : '';
+      } catch {
+        return '';
+      }
+    }
+
+    function sorted(rows) {
+      return [...(rows || [])].sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0) || String(a.id).localeCompare(String(b.id)));
+    }
+
+    function nextOrder(rows) {
+      return Math.min(0, ...(rows || []).map(r => Number(r.order) || 0)) - 1;
+    }
+
+    function visible(rows) {
+      return sorted(rows).filter(r => !r.archived && r.visibility !== 'draft');
+    }
+
+    function cleanContent(raw) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw Error('資料格式不正確');
+      const out = { settings: { ...(raw.settings || {}) } };
+      for (const type of TYPES) {
+        if (!Array.isArray(raw[type])) throw Error('缺少 ' + type + ' 資料');
+        if (raw[type].length > 300) throw Error('單一類型最多 300 筆');
+        const deleted = out.settings.deletedRecords?.[type] || [];
+        out[type] = raw[type].filter(r => !deleted.includes(r.id)).map(r => ({ ...r }));
+      }
+      return clone(out);
+    }
+
+    // 合併種子資料與雲端資料，防止空物件覆蓋既有作品與成果
+    function mergeContent(base, remote) {
+      const original = cleanContent(base);
+      if (!remote || typeof remote !== 'object' || Array.isArray(remote)) throw Error('雲端內容格式不正確');
+      const complete = remote.settings?.contentMode === 'complete-v1';
+      const result = { settings: { ...original.settings, ...(remote.settings || {}) } };
+      for (const type of TYPES) {
+        if (complete && !Array.isArray(remote[type])) throw Error('完整發布內容缺少 ' + type);
+        const incoming = Array.isArray(remote[type]) ? remote[type] : [];
+        if (complete) {
+          result[type] = incoming.map(r => ({ ...r }));
+          continue;
+        }
+        const rows = new Map(original[type].map(r => [r.id, { ...r }]));
+        for (const row of incoming) rows.set(row.id, { ...rows.get(row.id), ...row });
+        result[type] = [...rows.values()];
+      }
+      return cleanContent(result);
+    }
+
+    // 發布前防誤刪檢查
+    function assertPublishSafe(previous, next) {
+      if (!previous) return;
+      for (const type of TYPES) {
+        const oldRows = visible(previous[type]);
+        const nextRows = next[type] || [];
+        const removed = new Set(next.settings?.deletedRecords?.[type] || []);
+        if (oldRows.length && !nextRows.length && oldRows.some(r => !removed.has(r.id))) {
+          throw Error('偵測到 ' + type + ' 原本有公開內容，但目前草稿為空，已阻止發布。請重新讀取或先從備份還原。');
+        }
+      }
+    }
+
+    function removeRecord(content, type, id) {
+      if (!TYPES.includes(type)) throw Error('不支援的資料類型');
+      const c = clone(content);
+      if (!c[type].some(r => r.id === id)) throw Error('找不到該筆資料');
+      const removed = { ...(c.settings.deletedRecords || {}) };
+      if (type === 'projects') {
+        const related = c.awards.filter(a => a.projectId === id);
+        removed.awards = [...new Set([...(removed.awards || []), ...related.map(a => a.id)])];
+        c.awards = c.awards.filter(a => a.projectId !== id);
+        c.news = c.news.map(n => (n.projectId === id ? { ...n, projectId: '' } : n));
+      }
+      removed[type] = [...new Set([...(removed[type] || []), id])];
+      c.settings.deletedRecords = removed;
+      c[type] = c[type].filter(r => r.id !== id);
+      return c;
+    }
+
+    function validateContent(content, publicOnly = false) {
+      const c = cleanContent(content);
+      for (const type of TYPES) {
+        const ids = new Set();
+        for (const r of c[type]) {
+          if (!/^[a-zA-Z0-9_-]{1,80}$/.test(r.id || '')) throw Error('資料 ID 格式不正確：' + (r.id || '(空)'));
+          if (ids.has(r.id)) throw Error('重複 ID：' + r.id);
+          ids.add(r.id);
+          if (!publicOnly || (!r.archived && r.visibility === 'published')) {
+            if (!String(r.titleZh || '').trim() || !String(r.titleEn || '').trim()) {
+              throw Error('請補齊中英文標題：' + r.id);
+            }
+            if (r.url && !safeUrl(r.url)) throw Error('網址須為 HTTPS：' + r.id);
+            if (r.image && !safeUrl(r.image, true)) throw Error('圖片網址格式不正確：' + r.id);
+          }
+        }
+      }
+      for (const socialKey of ['youtube', 'instagram', 'threads', 'notesShareBase']) {
+        if (c.settings[socialKey] && !safeUrl(c.settings[socialKey])) {
+          throw Error(socialKey + ' 須填寫完整 HTTPS 網址');
+        }
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.settings.email || '')) throw Error('請填寫有效的聯絡信箱');
+      if (new TextEncoder().encode(JSON.stringify(c)).length > 650000) {
+        throw Error('網站內容資料過大（超過 650 KB），請改用媒體庫圖片網址。');
+      }
+      return c;
+    }
+
+    function toPublic(content) {
+      const c = validateContent(content, true);
+      c.settings.contentMode = 'complete-v1';
+      for (const type of TYPES) {
+        c[type] = visible(c[type]).map(r => ({ ...r, visibility: 'published', archived: false }));
+      }
+      return c;
+    }
+
+    /* =========================================================
+       3. 碳吉筆記模型與 HTML 安全清理
+       ========================================================= */
+    const NOTE_FORMATS = {
+      note: ['一般筆記', 'Personal note'],
+      article: ['議題文章', 'Perspective'],
+      news: ['新聞評論', 'News commentary']
+    };
+    const IMAGE_EXT = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'bmp', 'svg', 'ico', 'heic', 'heif', 'tif', 'tiff', 'jxl', 'apng'];
+    const VIDEO_EXT = ['mp4', 'm4v', 'mov', 'webm', 'ogv', 'ogg', 'avi', 'mkv', '3gp', '3g2', 'mpeg', 'mpg', 'mts', 'm2ts', 'ts', 'flv', 'wmv'];
+    const MIMES = {
+      jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif',
+      bmp: 'image/bmp', svg: 'image/svg+xml', ico: 'image/x-icon', heic: 'image/heic', heif: 'image/heif',
+      tif: 'image/tiff', tiff: 'image/tiff', jxl: 'image/jxl', apng: 'image/apng',
+      mp4: 'video/mp4', m4v: 'video/x-m4v', mov: 'video/quicktime', webm: 'video/webm', ogv: 'video/ogg', ogg: 'video/ogg',
+      avi: 'video/x-msvideo', mkv: 'video/x-matroska', '3gp': 'video/3gpp', '3g2': 'video/3gpp2', mpeg: 'video/mpeg',
+      mpg: 'video/mpeg', mts: 'video/mp2t', m2ts: 'video/mp2t', ts: 'video/mp2t', flv: 'video/x-flv', wmv: 'video/x-ms-wmv'
+    };
+    const MEDIA_ACCEPT = [...IMAGE_EXT, ...VIDEO_EXT].map(x => '.' + x).join(',') + ',image/*,video/*';
+    const ALLOWED_TAGS = new Set(['p', 'br', 'div', 'span', 'h2', 'h3', 'h4', 'strong', 'b', 'em', 'i', 'u', 's', 'blockquote', 'ul', 'ol', 'li', 'a', 'hr', 'pre', 'code', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'figure', 'figcaption', 'img', 'video', 'source', 'iframe']);
+    const ALLOWED_ATTR = new Set(['href', 'src', 'alt', 'title', 'width', 'height', 'colspan', 'rowspan', 'scope', 'controls', 'preload', 'playsinline', 'poster', 'type', 'allowfullscreen', 'style']);
+
+    const noteText = (n, key, lang = 'zh') => n?.[key + (lang === 'en' ? 'En' : 'Zh')] || n?.[key + 'Zh'] || n?.[key + 'En'] || '';
+    const sortedNotes = rows => [...(rows || [])].sort((a, b) => String(b.publishedAt || b.createdAt || '').localeCompare(String(a.publishedAt || a.createdAt || '')) || String(b.id).localeCompare(String(a.id)));
+
+    function youtubeEmbed(v) {
+      try {
+        const u = new URL(String(v || '').trim());
+        let id = '';
+        if (u.hostname === 'youtu.be') id = u.pathname.slice(1);
+        else if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'www.youtube-nocookie.com'].includes(u.hostname)) {
+          id = u.searchParams.get('v') || u.pathname.split('/').filter(Boolean).pop();
+        }
+        return /^[a-zA-Z0-9_-]{11}$/.test(id || '') ? 'https://www.youtube-nocookie.com/embed/' + id : '';
+      } catch {
+        return '';
+      }
+    }
+
+    function sanitizeHtml(html) {
+      let clean = '';
+      if (window.DOMPurify) {
+        clean = window.DOMPurify.sanitize(String(html || ''), {
+          ALLOWED_TAGS: [...ALLOWED_TAGS],
+          ALLOWED_ATTR: [...ALLOWED_ATTR],
+          ALLOW_DATA_ATTR: false,
+          ALLOW_ARIA_ATTR: false
+        });
+      } else {
+        // DOMPurify 未載入時的嚴格 DOM 白名單備援
+        const tpl = document.createElement('template');
+        tpl.innerHTML = String(html || '');
+        const walk = node => {
+          [...node.children].forEach(el => {
+            const tag = el.tagName.toLowerCase();
+            if (!ALLOWED_TAGS.has(tag)) {
+              el.remove();
+              return;
+            }
+            [...el.attributes].forEach(attr => {
+              if (!ALLOWED_ATTR.has(attr.name.toLowerCase())) el.removeAttribute(attr.name);
+            });
+            walk(el);
+          });
+        };
+        walk(tpl.content);
+        clean = tpl.innerHTML;
+      }
+
+      const box = document.createElement('div');
+      box.innerHTML = clean;
+      box.querySelectorAll('*').forEach(el => {
+        const align = el.style.textAlign;
+        const width = el.style.width;
+        el.removeAttribute('style');
+        if (['left', 'center', 'right', 'justify'].includes(align)) el.style.textAlign = align;
+        if (/^(25|50|75|100)%$/.test(width) && ['FIGURE', 'IMG', 'VIDEO', 'TABLE'].includes(el.tagName)) el.style.width = width;
+        for (const attr of ['src', 'href', 'poster']) {
+          if (el.hasAttribute(attr) && !safeUrl(el.getAttribute(attr), true)) el.removeAttribute(attr);
+        }
+        if (el.tagName === 'IFRAME') {
+          const url = youtubeEmbed(el.getAttribute('src'));
+          if (!url) { el.remove(); return; }
+          el.src = url;
+          el.title = el.title || 'YouTube';
+          el.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
+          el.setAttribute('allowfullscreen', '');
+          el.setAttribute('loading', 'lazy');
+        }
+        if (el.tagName === 'A') { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+        if (el.tagName === 'IMG') { el.loading = 'lazy'; el.decoding = 'async'; }
+        if (el.tagName === 'VIDEO') {
+          el.controls = true;
+          el.preload = 'metadata';
+          el.setAttribute('playsinline', '');
+          el.removeAttribute('autoplay');
+        }
+      });
+      return box.innerHTML;
+    }
+
+    function validateNote(input, publishing = false) {
+      const n = { ...input };
+      if (!/^[a-zA-Z0-9_-]{1,80}$/.test(n.id || '')) {
+        throw Error('文章網址名稱請使用英文字母、數字、連字號或底線（最多 80 字）。');
+      }
+      for (const key of ['titleZh', 'titleEn', 'summaryZh', 'summaryEn', 'author', 'categoryId', 'cover', 'coverAlt', 'sourceTitle', 'sourceName', 'sourceDate', 'sourceUrl', 'publishedAt', 'createdAt']) {
+        n[key] = String(n[key] || '').trim();
+      }
+      n.author = n.author || 'Coco';
+      n.format = NOTE_FORMATS[n.format] ? n.format : 'note';
+      n.tags = [...new Set((Array.isArray(n.tags) ? n.tags : []).map(x => String(x).trim()).filter(Boolean))].slice(0, 15);
+      n.bodyZh = sanitizeHtml(n.bodyZh);
+      n.bodyEn = sanitizeHtml(n.bodyEn);
+
+      if (publishing && !n.titleZh && !n.titleEn) throw Error('請至少填寫一種語言的文章標題。');
+      const plainBody = String(n.bodyZh + n.bodyEn).replace(/<[^>]*>/g, '').trim();
+      if (publishing && !plainBody && !/<(img|video|iframe)\b/i.test(n.bodyZh + n.bodyEn)) {
+        throw Error('請填寫文章內容後再發布。');
+      }
+      if (n.cover && !safeUrl(n.cover, true)) throw Error('封面請使用 HTTPS 網址或 ./assets/ 內的相對路徑。');
+      if (n.sourceUrl && !safeUrl(n.sourceUrl)) throw Error('新聞原文請使用完整 HTTPS 網址。');
+      if (publishing && n.format === 'news' && (!n.sourceTitle || !n.sourceName || !n.sourceUrl)) {
+        throw Error('新聞評論請填寫新聞標題、來源媒體及原文網址。');
+      }
+      if (publishing && n.publishedAt && isNaN(Date.parse(n.publishedAt))) throw Error('發布日期格式不正確。');
+      if (n.titleZh.length > 200 || n.titleEn.length > 200 || n.summaryZh.length > 1000 || n.summaryEn.length > 1000 || n.author.length > 100 || n.tags.some(t => t.length > 50)) {
+        throw Error('標題、摘要、作者或標籤超過長度上限。');
+      }
+      if (new TextEncoder().encode(JSON.stringify(n)).length > 700000) {
+        throw Error('單篇文章內容過大，請將圖片或影片改用媒體庫上傳。');
+      }
+      return n;
+    }
+
+    function fileInfo(file) {
+      const ext = String(file.name || '').split('.').pop().toLowerCase();
+      const kind = IMAGE_EXT.includes(ext) || file.type?.startsWith('image/')
+        ? 'image'
+        : (VIDEO_EXT.includes(ext) || file.type?.startsWith('video/') ? 'video' : '');
+      if (!kind) throw Error('請選擇常見圖片或影片檔案。');
+      const max = kind === 'image' ? 25 * 1024 * 1024 : 500 * 1024 * 1024;
+      if (!file.size || file.size > max) throw Error(kind === 'image' ? '圖片檔案上限為 25 MB。' : '影片檔案上限為 500 MB。');
+      return {
+        kind,
+        ext: ext.replace(/[^a-z0-9]/g, '').slice(0, 10) || 'bin',
+        mime: MIMES[ext] || file.type || (kind === 'image' ? 'image/octet-stream' : 'video/octet-stream')
+      };
+    }
+
+    function mediaHTML(m) {
+      const url = safeUrl(m.url, true);
+      if (!url) return '';
+      const name = esc(m.name || '');
+      const caption = esc(m.caption || '');
+      const alt = esc(m.alt || m.caption || m.name || '');
+      return '<figure style="width:100%">' +
+        (m.kind === 'video'
+          ? '<video controls playsinline preload="metadata" src="' + esc(url) + '">' + name + '</video>'
+          : '<img src="' + esc(url) + '" alt="' + alt + '">') +
+        '<figcaption>' + caption + '</figcaption>' +
+        '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">開啟原始檔案↗</a></figure><p><br></p>';
+    }
+
+    function sourceHTML(n, lang) {
+      if (n.format !== 'news' || !safeUrl(n.sourceUrl)) return '';
+      return '<aside class="note-source"><span style="font-size:13px;color:#c6b6ff;letter-spacing:0.08em;">' +
+        (lang === 'en' ? 'NEWS SOURCE' : '新聞來源') + '</span><h2 style="font-size:20px;margin:6px 0;">' +
+        esc(n.sourceTitle) + '</h2><p style="font-size:14px;color:#ada7bd;">' + esc(n.sourceName) +
+        (n.sourceDate ? ' · ' + esc(n.sourceDate) : '') + '</p><a style="color:#d6c8ff;" href="' + esc(n.sourceUrl) +
+        '" target="_blank" rel="noopener noreferrer">' + (lang === 'en' ? 'Read original↗' : '閱讀原文↗') + '</a></aside>';
+    }
+
+    /* =========================================================
+       4. Firebase 雲端存取層（完全對齊 firestore.rules 與 storage.rules）
+       ========================================================= */
+    const NOTE_FIELDS = ['id', 'titleZh', 'titleEn', 'summaryZh', 'summaryEn', 'bodyZh', 'bodyEn', 'author', 'format', 'categoryId', 'tags', 'cover', 'coverAlt', 'sourceTitle', 'sourceName', 'sourceDate', 'sourceUrl', 'publishedAt', 'createdAt'];
+
+    const Cloud = (() => {
+      let initPromise, authPromise;
+
+      async function init() {
+        if (!initPromise) {
+          initPromise = (async () => {
+            if (location.protocol === 'file:') {
+              throw Error('本機 file:// 協定無法使用 Firebase，請部署至 GitHub Pages 或以 localhost 開啟（也可使用下方本機體驗模式）。');
+            }
+            const [appSDK, f] = await Promise.all([
+              import('https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js'),
+              import('https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js')
+            ]);
+            const app = appSDK.getApps().length ? appSDK.getApp() : appSDK.initializeApp(FIREBASE_CONFIG);
+            return { app, f, db: f.getFirestore(app) };
+          })();
+        }
+        return initPromise;
+      }
+
+      async function authInit() {
+        if (!authPromise) {
+          authPromise = (async () => {
+            const base = await init();
+            const a = await import('https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js');
+            const auth = a.getAuth(base.app);
+            return { ...base, a, auth };
+          })();
+        }
+        return authPromise;
+      }
+
+      function isAdmin(user) {
+        return !!user && user.email?.toLowerCase() === ADMIN_EMAIL && user.emailVerified && user.providerData.some(p => p.providerId === 'google.com');
+      }
+
+      async function requireAdmin() {
+        const v = await authInit();
+        if (!isAdmin(v.auth.currentUser)) throw Error('只有指定的 Google 管理員可執行此操作。');
+        return v;
+      }
+
+      function errorMessage(error) {
+        const code = error?.code || '';
+        if (code.startsWith('storage/')) return '媒體上傳未完成。請確認已啟用 Firebase Storage、發布 storage.rules，並以管理員帳號登入。';
+        if (code.includes('unauthorized-domain')) return '此網址尚未加入 Firebase Authentication 授權網域（tanji.tw / tanji2026.github.io）。';
+        if (code.includes('popup-blocked')) return '瀏覽器阻擋了登入視窗，請允許彈出式視窗後再試。';
+        if (code.includes('popup-closed') || code.includes('cancelled-popup')) return '登入已取消，請重新選擇 Google 帳號。';
+        if (code.includes('operation-not-allowed')) return '請先於 Firebase Authentication 啟用 Google 登入。';
+        if (code.includes('permission-denied')) return '資料存取被拒絕，請確認 firestore.rules 已發布且為指定管理員登入。';
+        if (code.includes('unavailable') || code.includes('network-request-failed')) return '目前無法連上 Firebase，請檢查網路；未成功前請保留本機內容或匯出備份。';
+        return error?.message || '操作未完成，請稍後重試。';
+      }
+
+      return {
+        isAdmin,
+        errorMessage,
+        async login() {
+          const { a, auth } = await authInit();
+          const provider = new a.GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: 'select_account' });
+          return a.signInWithPopup(auth, provider);
+        },
+        async logout() {
+          const { a, auth } = await authInit();
+          return a.signOut(auth);
+        },
+        async watchAuth(callback) {
+          const { a, auth } = await authInit();
+          return a.onAuthStateChanged(auth, callback);
+        },
+        async loadAdmin() {
+          const { f, db } = await requireAdmin();
+          const [draft, live] = await Promise.all([
+            f.getDoc(f.doc(db, 'site', 'draft')),
+            f.getDoc(f.doc(db, 'site', 'public'))
+          ]);
+          return { draft: draft.exists() ? draft.data() : null, live: live.exists() ? live.data() : null };
+        },
+        async saveDraft(content, expectedRevision) {
+          const c = cleanContent(content);
+          c.settings.contentMode = 'complete-v1';
+          const { f, db, auth } = await requireAdmin();
+          const ref = f.doc(db, 'site', 'draft');
+          return f.runTransaction(db, async tx => {
+            const snap = await tx.get(ref);
+            const rev = snap.exists() ? (snap.data().revision || 0) : 0;
+            if (rev !== expectedRevision) throw Error('雲端草稿已在其他視窗更新，請重新載入後再儲存。');
+            const next = rev + 1;
+            tx.set(ref, { schemaVersion: 1, revision: next, content: c, updatedAt: f.serverTimestamp(), updatedBy: auth.currentUser.email });
+            return next;
+          });
+        },
+        async publish(content, expectedDraftRevision, expectedPublicRevision) {
+          const c = cleanContent(content);
+          c.settings.contentMode = 'complete-v1';
+          const pub = toPublic(c);
+          const { f, db, auth } = await requireAdmin();
+          const dref = f.doc(db, 'site', 'draft');
+          const pref = f.doc(db, 'site', 'public');
+          const href = f.doc(f.collection(db, 'history'));
+          return f.runTransaction(db, async tx => {
+            const [d, p] = await Promise.all([tx.get(dref), tx.get(pref)]);
+            const dr = d.exists() ? (d.data().revision || 0) : 0;
+            const pr = p.exists() ? (p.data().revision || 0) : 0;
+            if (dr !== expectedDraftRevision || pr !== expectedPublicRevision) {
+              throw Error('雲端版本已更新，請先重新載入後再發布。');
+            }
+            assertPublishSafe(p.exists() ? p.data().content : null, c);
+            const meta = { schemaVersion: 1, updatedAt: f.serverTimestamp(), updatedBy: auth.currentUser.email };
+            tx.set(dref, { ...meta, revision: dr + 1, content: c });
+            tx.set(pref, { ...meta, revision: pr + 1, content: pub });
+            tx.set(href, { ...meta, revision: pr + 1, content: c });
+            return { draftRevision: dr + 1, publicRevision: pr + 1 };
+          });
+        },
+        async listHistory() {
+          const { f, db } = await requireAdmin();
+          const snap = await f.getDocs(f.query(f.collection(db, 'history'), f.orderBy('updatedAt', 'desc'), f.limit(15)));
+          return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        },
+        async listInquiries() {
+          const { f, db } = await requireAdmin();
+          const snap = await f.getDocs(f.query(f.collection(db, 'inquiries'), f.orderBy('createdAt', 'desc'), f.limit(100)));
+          return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        },
+        async setInquiryStatus(id, status) {
+          const { f, db } = await requireAdmin();
+          await f.updateDoc(f.doc(db, 'inquiries', id), { status });
+        },
+        async loadNotesAdmin() {
+          const { f, db } = await requireAdmin();
+          const [drafts, live, categories] = await Promise.all([
+            f.getDocs(f.collection(db, 'noteDrafts')),
+            f.getDocs(f.collection(db, 'notes')),
+            f.getDocs(f.collection(db, 'noteCategories'))
+          ]);
+          const map = new Map(live.docs.map(d => [d.id, { ...d.data(), id: d.id, live: true }]));
+          for (const d of drafts.docs) map.set(d.id, { ...d.data(), id: d.id, live: map.has(d.id) });
+          return {
+            notes: [...map.values()],
+            categories: categories.docs.map(d => ({ ...d.data(), id: d.id }))
+          };
+        },
+        async saveNote(input, publishNote = false) {
+          const n = validateNote(input, publishNote);
+          const { f, db, auth } = await requireAdmin();
+          const dref = f.doc(db, 'noteDrafts', n.id);
+          const pref = f.doc(db, 'notes', n.id);
+          return f.runTransaction(db, async tx => {
+            const [d, p] = await Promise.all([tx.get(dref), tx.get(pref)]);
+            const draftRev = d.exists() ? (Number(d.data().revision) || 0) : 0;
+            const expected = d.exists() ? draftRev : (p.exists() ? Number(p.data().revision) || 0 : 0);
+            if (expected !== (Number(input.revision) || 0)) {
+              throw Error('這篇筆記已在其他視窗更新，請先備份並重新讀取。');
+            }
+            if (!d.exists() && p.exists() && !input.live) {
+              throw Error('此網址名稱已有公開文章，請更換網址名稱。');
+            }
+            const fields = Object.fromEntries(NOTE_FIELDS.filter(k => n[k] !== undefined).map(k => [k, n[k]]));
+            const nowIso = new Date().toISOString();
+            const value = {
+              ...fields,
+              revision: draftRev + 1,
+              status: publishNote ? 'published' : (p.exists() ? 'published' : 'draft'),
+              createdAt: n.createdAt || nowIso,
+              updatedAt: f.serverTimestamp(),
+              updatedBy: auth.currentUser.email
+            };
+            if (publishNote) value.publishedAt = n.publishedAt || nowIso;
+            tx.set(dref, value);
+            if (publishNote) {
+              const legacy = {};
+              for (const k of ['newsletterSentAt', 'newsletterCount']) {
+                if (p.exists() && p.data()[k] !== undefined) legacy[k] = p.data()[k];
+              }
+              tx.set(pref, { ...value, ...legacy, status: 'published' });
+            }
+            return { ...value, live: publishNote || p.exists() };
+          });
+        },
+        async unpublishNote(id) {
+          const { f, db, auth } = await requireAdmin();
+          const pref = f.doc(db, 'notes', id);
+          const dref = f.doc(db, 'noteDrafts', id);
+          const before = await f.getDoc(pref);
+          if (before.exists() && before.data().newsletterSentAt) {
+            await this.newsletter('rememberLegacy', { noteId: id });
+          }
+          return f.runTransaction(db, async tx => {
+            const [d, p] = await Promise.all([tx.get(dref), tx.get(pref)]);
+            if (d.exists()) {
+              tx.update(dref, { status: 'draft', revision: (Number(d.data().revision) || 0) + 1, updatedAt: f.serverTimestamp() });
+            } else if (p.exists()) {
+              const n = validateNote({ ...p.data(), id }, false);
+              const fields = Object.fromEntries(NOTE_FIELDS.filter(k => n[k] !== undefined).map(k => [k, n[k]]));
+              tx.set(dref, { ...fields, status: 'draft', revision: 1, updatedAt: f.serverTimestamp(), updatedBy: auth.currentUser.email });
+            }
+            tx.delete(pref);
+          });
+        },
+        async saveNoteCategory(category) {
+          const { f, db } = await requireAdmin();
+          if (!/^[a-zA-Z0-9_-]{1,80}$/.test(category.id || '') || !String(category.titleZh || '').trim()) {
+            throw Error('請填寫有效的分類名稱。');
+          }
+          await f.setDoc(f.doc(db, 'noteCategories', category.id), {
+            titleZh: String(category.titleZh).trim().slice(0, 80),
+            titleEn: String(category.titleEn || '').trim().slice(0, 80),
+            order: Number(category.order) || 0,
+            archived: !!category.archived
+          });
+        },
+        async listMedia() {
+          const { f, db } = await requireAdmin();
+          const snap = await f.getDocs(f.query(f.collection(db, 'media'), f.orderBy('createdAt', 'desc'), f.limit(100)));
+          return snap.docs.map(d => ({ ...d.data(), id: d.id }));
+        },
+        async uploadMedia(file, onProgress) {
+          const info = fileInfo(file);
+          const { app, f, db } = await requireAdmin();
+          const storageSDK = await import('https://www.gstatic.com/firebasejs/13.0.0/firebase-storage.js');
+          const id = crypto.randomUUID();
+          const path = 'media/' + id + '.' + info.ext;
+          const ref = storageSDK.ref(storageSDK.getStorage(app), path);
+          const task = storageSDK.uploadBytesResumable(ref, file, {
+            contentType: info.mime,
+            customMetadata: { originalName: file.name }
+          });
+          await new Promise((resolve, reject) =>
+            task.on('state_changed', s => onProgress?.(Math.round((s.bytesTransferred / s.totalBytes) * 100)), reject, resolve)
+          );
+          const url = await storageSDK.getDownloadURL(ref);
+          const media = { id, name: file.name, url, path, kind: info.kind, mime: info.mime, size: file.size, createdAt: f.serverTimestamp() };
+          try {
+            await f.setDoc(f.doc(db, 'media', id), media);
+          } catch {
+            throw Error('檔案已上傳，但媒體庫索引未寫入，請確認 firestore.rules。原檔網址：' + url);
+          }
+          return media;
+        },
+        async newsletter(action, input = {}) {
+          const { auth } = await requireAdmin();
+          const token = await auth.currentUser.getIdToken();
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 30000);
+          try {
+            const response = await fetch(NEWSLETTER_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+              body: JSON.stringify({ action, input }),
+              signal: controller.signal
+            });
+            let result;
+            try { result = await response.json(); }
+            catch { throw Error('電子報服務尚未就緒，請確認 Cloud Functions 已部署。'); }
+            if (!response.ok) throw Error(result.error || '電子報操作未完成。');
+            return result;
+          } catch (error) {
+            if (error.name === 'AbortError') throw Error('請求逾時，請重新讀取確認狀態，避免重複寄送。');
+            throw error;
+          } finally {
+            clearTimeout(timer);
+          }
+        }
+      };
+    })();
+
+    /* =========================================================
+       5. 統一應用程式狀態機
+       ========================================================= */
+    const NAV_GROUPS = [
+      { title: '官網內容', items: [['overview', '總覽'], ['projects', '競賽作品'], ['awards', '競賽成果'], ['news', '最新動態'], ['topics', '探索方向'], ['settings', '網站設定']] },
+      { title: '筆記與電子報', items: [['notes', '碳吉筆記'], ['noteCategories', '筆記分類'], ['media', '媒體管理'], ['newsletter', '電子報管理']] },
+      { title: '紀錄與訊息', items: [['inquiries', '聯絡訊息'], ['history', '版本與備份']] }
+    ];
+    const TAB_LABELS = Object.fromEntries(NAV_GROUPS.flatMap(g => g.items));
+
+    const makeLoadState = () => ({ status: 'idle', error: '', generation: 0 });
+    const state = {
+      user: null,
+      demoMode: false,
+      ready: false,
+      busy: false,
+      tab: 'overview',
+      content: null,
+      draftRevision: 0,
+      publicRevision: 0,
+      dirty: false,
+      banner: { text: '正在連線 Firebase…', kind: 'info' },
+      search: '',
+      visibility: 'all',
+      history: [],
+      inquiries: [],
+      inquiriesLoaded: false,
+      notes: [],
+      noteCategories: [],
+      media: [],
+      noteSearch: '',
+      loads: { notes: makeLoadState(), media: makeLoadState(), newsletter: makeLoadState() },
+      newsletterData: null
+    };
+
+    let currentRecordEditor = null;
+    let settingsDirty = false;
+    let editingNote = null;
+    let noteDirty = false;
+    let noteBusy = false;
+    let noteLang = 'zh';
+    let savedRange = null;
+    let activeEditorNode = null;
+    let mediaPickerCallback = null;
+    let localNoteTimer = null;
+
+    /* =========================================================
+       6. UI 輔助元件：Toast、確認框、輸入框、檔案下載
+       ========================================================= */
+    function showToast(text, kind = 'info') {
+      const host = document.getElementById('toast-host');
+      const item = document.createElement('div');
+      item.className = 'toast ' + kind;
+      item.textContent = text;
+      host.append(item);
+      setTimeout(() => { item.style.opacity = '0'; item.style.transition = 'opacity 0.25s'; setTimeout(() => item.remove(), 260); }, 3600);
+    }
+
+    function setBanner(text, kind = 'info') {
+      state.banner = { text, kind };
+    }
+
+    function openConfirm({ title, bodyHtml, okText = '確認', danger = false }) {
+      return new Promise(resolve => {
+        const d = document.getElementById('modal-dialog');
+        d.innerHTML =
+          '<div class="dialog-head"><h2>' + esc(title) + '</h2><button type="button" class="close-dialog" data-m-cancel aria-label="關閉">×</button></div>' +
+          '<div class="dialog-body">' + bodyHtml + '</div>' +
+          '<div class="dialog-footer"><button type="button" class="btn" data-m-cancel>取消</button><button type="button" class="btn ' + (danger ? 'danger' : 'primary') + '" data-m-ok>' + esc(okText) + '</button></div>';
+        const done = val => { d.close(); resolve(val); };
+        d.oncancel = e => { e.preventDefault(); done(false); };
+        d.querySelectorAll('[data-m-cancel]').forEach(b => (b.onclick = () => done(false)));
+        d.querySelector('[data-m-ok]').onclick = () => done(true);
+        d.showModal();
+      });
+    }
+
+    function openFormModal({ title, fieldsHtml, okText = '套用', validate }) {
+      return new Promise(resolve => {
+        const d = document.getElementById('modal-dialog');
+        d.innerHTML =
+          '<form id="inline-modal-form">' +
+          '<div class="dialog-head"><h2>' + esc(title) + '</h2><button type="button" class="close-dialog" data-m-cancel aria-label="關閉">×</button></div>' +
+          '<div class="dialog-body">' + fieldsHtml + '<p class="form-error" id="modal-err" role="alert"></p></div>' +
+          '<div class="dialog-footer"><button type="button" class="btn" data-m-cancel>取消</button><button type="submit" class="btn primary">' + esc(okText) + '</button></div>' +
+          '</form>';
+        const done = val => { d.close(); resolve(val); };
+        d.oncancel = e => { e.preventDefault(); done(null); };
+        d.querySelectorAll('[data-m-cancel]').forEach(b => (b.onclick = () => done(null)));
+        d.querySelector('#inline-modal-form').onsubmit = e => {
+          e.preventDefault();
+          const data = Object.fromEntries(new FormData(e.target).entries());
+          try {
+            const parsed = validate ? validate(data) : data;
+            done(parsed);
+          } catch (err) {
+            d.querySelector('#modal-err').textContent = err.message;
+          }
+        };
+        d.showModal();
+      });
+    }
+
+    function downloadJson(filename, payload) {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function formatTime(v) {
+      try {
+        if (!v) return '尚未紀錄';
+        if (v.toDate) return v.toDate().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false });
+        return new Date(v).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false });
+      } catch {
+        return '日期格式不支援';
+      }
+    }
+
+    function toLocalDatetimeInput(iso) {
+      const d = iso ? new Date(iso) : new Date();
+      if (isNaN(d)) return '';
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    }
+
+    function withTimeout(promise, ms = 12000) {
+      let timer;
+      const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(Error('讀取逾時（超過 12 秒），請確認網路後點擊「重新讀取」。')), ms);
+      });
+      return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+    }
+
+    function fieldHtml(name, label, value = '', { type = 'text', wide = false, help = '', required = false, extra = '', pickMedia = false } = {}) {
+      let control = '';
+      if (type === 'textarea') {
+        control = `<textarea name="${name}" ${required ? 'required' : ''} ${extra}>${esc(value)}</textarea>`;
+      } else if (pickMedia) {
+        control = `<div class="input-with-btn"><input type="${type}" name="${name}" value="${esc(value)}" ${required ? 'required' : ''} ${extra}><button type="button" class="small-btn" data-pick-into="${name}">媒體庫</button></div>`;
+      } else {
+        control = `<input type="${type}" name="${name}" value="${esc(value)}" ${required ? 'required' : ''} ${type === 'number' ? 'step="1"' : ''} ${extra}>`;
+      }
+      return `<label class="field ${wide ? 'wide' : ''}"><span>${esc(label)}${required ? ' *' : ''}</span>${control}${help ? `<small>${esc(help)}</small>` : ''}</label>`;
+    }
+
+    function selectHtml(name, label, value, options, wide = false) {
+      return `<label class="field ${wide ? 'wide' : ''}"><span>${esc(label)}</span><select name="${name}">${options.map(([v, l]) => `<option value="${esc(v)}" ${v === value ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+    }
+
+    function checkHtml(name, label, checked) {
+      return `<label class="check-field"><input type="checkbox" name="${name}" ${checked ? 'checked' : ''}><span>${esc(label)}</span></label>`;
+    }
+
+    /* =========================================================
+       7. 延遲載入管理器（筆記、媒體、電子報，含 12 秒逾時保護）
+       ========================================================= */
+    function resetLoad(kind) {
+      const r = state.loads[kind];
+      r.generation++;
+      r.status = 'idle';
+      r.error = '';
+    }
+
+    function ensureLoaded(kind) {
+      const r = state.loads[kind];
+      if (r.status !== 'idle') return;
+      const gen = ++r.generation;
+      r.status = 'loading';
+      r.error = '';
+
+      if (state.demoMode) {
+        setTimeout(() => {
+          if (r.generation !== gen) return;
+          if (kind === 'notes' && !state.notes.length) {
+            state.noteCategories = [
+              { id: 'research', titleZh: '永續研究筆記', titleEn: 'Sustainability Research', order: 0, archived: false },
+              { id: 'competition', titleZh: '競賽與實作紀實', titleEn: 'Competition Notes', order: 1, archived: false }
+            ];
+            state.notes = [
+              {
+                id: 'demo-carbon-governance',
+                titleZh: '從社區微氣候到淨零金融：永續實作的跨尺度思考',
+                titleEn: 'From Microclimate to Net-Zero Finance',
+                summaryZh: '這是一篇示範用的學術型碳吉筆記，展示文章排版、分類與電子報自動收錄預覽。',
+                summaryEn: 'A sample TanJi Note demonstrating layout and weekly digest preview.',
+                bodyZh: '<h2>一、問題意識</h2><p>在參與多場永續與氣候科技競賽的過程中，我們觀察到環境調適與綠色資金之間常存在資訊落差。</p><blockquote>把每一次競賽與研究沉澱成公開筆記，是團隊邁向長期解方的重要累積。</blockquote><p>您可以在這裡直接編輯段落、插入表格、圖片或 YouTube 影片。</p>',
+                bodyEn: '',
+                author: 'Coco',
+                format: 'article',
+                categoryId: 'research',
+                tags: ['永續金融', '氣候調適', '研究筆記'],
+                cover: '',
+                coverAlt: '',
+                revision: 1,
+                status: 'published',
+                live: true,
+                publishedAt: new Date().toISOString(),
+                createdAt: new Date().toISOString()
+              }
+            ];
+          }
+          if (kind === 'newsletter') {
+            const nowMs = Date.now();
+            const start = nowMs - 5 * 86400000;
+            const end = nowMs + 2 * 86400000;
+            const items = state.notes.filter(n => n.live).map(n => ({
+              noteId: n.id,
+              title: noteText(n, 'title'),
+              summary: noteText(n, 'summary') || '尚無摘要'
+            }));
+            state.newsletterData = {
+              period: { id: 'week-preview', startAtMs: start, endAtMs: end, scheduledAtMs: end + 8 * 3600000 },
+              issue: { id: 'week-preview', revision: 1, status: 'draft', items, counts: null },
+              previewHash: 'demo-preview-hash',
+              changed: false,
+              canApprove: items.length > 0,
+              html: `<!doctype html><html lang="zh-Hant"><body style="margin:0;padding:24px;background:#0d0b12;color:#f3f0fa;font-family:sans-serif;"><div style="max-width:560px;margin:auto;background:#181622;border-radius:12px;padding:28px;"><p style="color:#c6b6ff;font-size:12px;letter-spacing:1px;">TANJI NOTES · 碳吉筆記（本機預覽）</p><h1 style="margin:8px 0 18px;font-size:24px;">本週碳吉筆記</h1>${items.map(i => `<div style="border-top:1px solid #332d4a;padding:16px 0;"><h2 style="margin:0 0 8px;font-size:19px;color:#fff;">${esc(i.title)}</h2><p style="margin:0;color:#d8d2ea;font-size:15px;line-height:1.7;">${esc(i.summary)}</p></div>`).join('')}</div></body></html>`
+            };
+          }
+          r.status = 'ready';
+          render();
+          const picker = document.getElementById('media-picker');
+          if (kind === 'media' && picker?.open) renderMediaPicker();
+        }, 180);
+        return;
+      }
+
+      const task = Promise.resolve().then(() => {
+        if (kind === 'notes') return Cloud.loadNotesAdmin();
+        if (kind === 'media') return Cloud.listMedia();
+        if (kind === 'newsletter') return Cloud.newsletter('automaticState', {});
+      });
+
+      withTimeout(task).then(data => {
+        if (r.generation !== gen) return;
+        if (kind === 'notes') {
+          if (!Array.isArray(data?.notes) || !Array.isArray(data?.categories)) throw Error('筆記資料格式異常。');
+          state.notes = data.notes;
+          state.noteCategories = data.categories;
+        } else if (kind === 'media') {
+          if (!Array.isArray(data)) throw Error('媒體資料格式異常。');
+          state.media = data;
+        } else if (kind === 'newsletter') {
+          state.newsletterData = data;
+        }
+        r.status = 'ready';
+      }).catch(err => {
+        if (r.generation !== gen) return;
+        r.status = 'error';
+        r.error = Cloud.errorMessage(err);
+      }).finally(() => {
+        if (r.generation !== gen) return;
+        const picker = document.getElementById('media-picker');
+        if (kind === 'media' && picker?.open) renderMediaPicker();
+        render();
+      });
+    }
+
+    /* =========================================================
+       8. 畫面渲染器
+       ========================================================= */
+    function isAuthorized() {
+      return state.demoMode || Cloud.isAdmin(state.user);
+    }
+
+    function headerHtml() {
+      const authed = isAuthorized() && state.content;
+      const dirtyNow = state.dirty || settingsDirty;
+      let statusHtml = '';
+      if (state.demoMode) {
+        statusHtml = '<span class="status-pill demo"><span class="dot"></span>本機體驗模式（不寫入雲端）</span>';
+      } else if (authed) {
+        statusHtml = dirtyNow
+          ? '<span class="status-pill dirty"><span class="dot"></span>有尚未儲存的草稿變更</span>'
+          : '<span class="status-pill"><span class="dot"></span>草稿已與雲端同步</span>';
+      }
+
+      return `
+        <header class="admin-header">
+          <div class="container">
+            <div class="brand-block">
+              <div class="brand-mark" aria-hidden="true">tj</div>
+              <div>
+                <h1>TanJi 碳吉 · 管理後台</h1>
+                <p>${esc(state.demoMode ? '本機模擬環境（可直接試用全部後台功能）' : (state.user?.email || 'Firebase 內容與筆記管理'))}</p>
+              </div>
+            </div>
+            <div class="header-actions">
+              <a class="btn" href="./index.html" target="_blank" rel="noopener">查看官網↗</a>
+              ${statusHtml}
+              ${authed ? `
+                <button type="button" class="btn" data-action="save" ${state.busy ? 'disabled' : ''}>儲存草稿</button>
+                <button type="button" class="btn primary" data-action="publish" ${state.busy ? 'disabled' : ''}>發布官網</button>
+                <button type="button" class="btn" data-action="logout" ${state.busy ? 'disabled' : ''}>${state.demoMode ? '結束體驗' : '登出'}</button>
+              ` : ''}
+            </div>
+          </div>
+        </header>`;
+    }
+
+    function tabCount(key) {
+      if (!state.content) return '';
+      if (TYPES.includes(key)) return state.content[key].length;
+      if (key === 'notes' && state.loads.notes.status === 'ready') return state.notes.length;
+      if (key === 'noteCategories' && state.loads.notes.status === 'ready') return state.noteCategories.length;
+      if (key === 'media' && state.loads.media.status === 'ready') return state.media.length;
+      if (key === 'inquiries' && state.inquiriesLoaded) return state.inquiries.filter(i => i.status !== 'read').length;
+      return '';
+    }
+
+    function sidebarHtml() {
+      return '<nav class="admin-sidebar" aria-label="後台導覽">' + NAV_GROUPS.map(g =>
+        '<div><div class="nav-group-title">' + esc(g.title) + '</div><div class="nav-group">' +
+        g.items.map(([k, label]) => {
+          const cnt = tabCount(k);
+          return `<button type="button" class="admin-tab" data-tab="${k}" aria-pressed="${state.tab === k}"><span>${esc(label)}</span>${cnt !== '' ? `<span class="tab-count">${cnt}</span>` : ''}</button>`;
+        }).join('') +
+        '</div></div>'
+      ).join('') + '</nav>';
+    }
+
+    function overviewPanel() {
+      const c = state.content;
+      const all = TYPES.flatMap(k => c[k]);
+      const pubProjects = visible(c.projects).length;
+      const pubAwards = visible(c.awards).length;
+      const drafts = all.filter(r => !r.archived && r.visibility === 'draft').length;
+      const archived = all.filter(r => r.archived).length;
+      return `
+        <div class="panel-head">
+          <div>
+            <h2>內容總覽</h2>
+            <p>草稿版本 v${state.draftRevision} · 公開版本 v${state.publicRevision}</p>
+          </div>
+          <div class="record-actions">
+            <button type="button" class="small-btn" data-action="quick-import">批次匯入 JSON</button>
+            <button type="button" class="small-btn" data-action="reload" ${state.busy ? 'disabled' : ''}>重新載入雲端</button>
+          </div>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-card"><strong>${pubProjects}</strong><span>公開作品</span></div>
+          <div class="summary-card"><strong>${pubAwards}</strong><span>公開競賽紀錄</span></div>
+          <div class="summary-card"><strong>${drafts}</strong><span>草稿項目</span></div>
+          <div class="summary-card"><strong>${archived}</strong><span>已封存項目</span></div>
+        </div>
+        <div class="card-box accent">
+          <h3>精簡更新流程</h3>
+          <ol>
+            <li>在左側分頁編輯「競賽作品、競賽成果、最新動態、探索方向或網站設定」。</li>
+            <li>點擊上方 <strong>儲存草稿</strong> 會同步到雲端草稿（不影響公開官網）；點擊 <strong>發布官網</strong> 即一次儲存草稿、寫入歷史版本並正式上線。</li>
+            <li>「碳吉筆記」與「電子報管理」採獨立儲存與預覽確認，發布文章不會立刻觸發群發寄信。</li>
+          </ol>
+        </div>
+        <div class="card-box">
+          <h3>快速建立與資料匯入</h3>
+          <p>正在整理過往競賽或研究累積？你可以補齊尚未加入的內建種子資料（不會覆蓋相同 ID），或使用批次 JSON 工具一次匯入多筆作品與競賽紀錄。</p>
+          <div class="button-row">
+            <button type="button" class="btn subtle" data-action="quick-import">批次匯入作品／競賽</button>
+            <button type="button" class="btn" data-action="seed" ${state.busy ? 'disabled' : ''}>補齊內建預設作品與文案</button>
+            <button type="button" class="btn" data-tab="notes">前往撰寫碳吉筆記 →</button>
+          </div>
+        </div>`;
+    }
+
+    function collectionPanel(type) {
+      const list = sorted(state.content[type]).filter(r => {
+        const visOk = state.visibility === 'all'
+          || (state.visibility === 'archived' ? r.archived : (!r.archived && r.visibility === state.visibility));
+        const q = state.search.trim().toLowerCase();
+        const searchOk = !q || (r.titleZh + ' ' + r.titleEn + ' ' + r.id).toLowerCase().includes(q);
+        return visOk && searchOk;
+      });
+      return `
+        <div class="panel-head">
+          <div>
+            <h2>${TAB_LABELS[type]}</h2>
+            <p>共 ${state.content[type].length} 筆；排序數字越小顯示越前面。</p>
+          </div>
+          <div class="record-actions">
+            <button type="button" class="small-btn" data-action="quick-import">批次匯入</button>
+            <button type="button" class="btn primary" data-action="new">＋ 新增${TAB_LABELS[type]}</button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input id="record-search" type="search" value="${esc(state.search)}" placeholder="搜尋中英文標題或 ID…" aria-label="搜尋內容">
+          <select id="visibility-filter" aria-label="依狀態篩選">
+            ${[['all', '全部狀態'], ['published', '公開'], ['draft', '草稿'], ['archived', '封存']].map(([v, l]) => `<option value="${v}" ${state.visibility === v ? 'selected' : ''}>${l}</option>`).join('')}
+          </select>
+        </div>
+        <div class="record-list">
+          ${list.length ? list.map(r => {
+            const stClass = r.archived ? 'archived' : (r.visibility === 'published' ? 'published' : 'draft');
+            const stText = r.archived ? '封存' : (r.visibility === 'published' ? '公開' : '草稿');
+            const extraMeta = type === 'awards' && r.resultZh ? ' · ' + r.resultZh : (type === 'projects' && r.category ? ' · ' + r.category : '');
+            return `
+              <article class="record-item">
+                <div>
+                  <h3><span class="badge ${stClass}">${stText}</span>${esc(r.titleZh || '(未填中文標題)')}</h3>
+                  <p class="record-meta">${esc(r.titleEn || '')}</p>
+                  <p class="record-meta">ID：${esc(r.id)} · 排序：${Number(r.order) || 0}${esc(extraMeta)}</p>
+                </div>
+                <div class="record-actions">
+                  <button type="button" class="small-btn" data-edit="${esc(r.id)}">編輯</button>
+                  <button type="button" class="small-btn" data-toggle-vis="${esc(r.id)}">${r.visibility === 'published' ? '轉草稿' : '設公開'}</button>
+                  <button type="button" class="small-btn" data-archive="${esc(r.id)}">${r.archived ? '還原' : '封存'}</button>
+                  <button type="button" class="small-btn danger" data-delete-record="${esc(r.id)}">刪除</button>
+                </div>
+              </article>`;
+          }).join('') : '<div class="empty-state">目前沒有符合篩選條件的內容。</div>'}
+        </div>`;
+    }
+
+    function settingsPanel() {
+      const s = state.content.settings;
+      return `
+        <div class="panel-head">
+          <div>
+            <h2>網站設定</h2>
+            <p>管理品牌基本介紹、關於碳吉、創辦人資訊、紫色理念與社群連結。</p>
+          </div>
+        </div>
+        <form id="settings-form" class="card-box">
+          <div class="form-grid">
+            ${fieldHtml('introZh', '中文基本介紹（首頁標語）', s.introZh, { type: 'textarea', required: true })}
+            ${fieldHtml('introEn', '英文基本介紹（首頁標語）', s.introEn, { type: 'textarea', required: true })}
+            ${fieldHtml('aboutZh', '中文團隊介紹（關於碳吉）', s.aboutZh, { type: 'textarea' })}
+            ${fieldHtml('aboutEn', '英文團隊介紹（關於碳吉）', s.aboutEn, { type: 'textarea' })}
+            ${fieldHtml('founderName', '創辦人／團隊負責人姓名', s.founderName || 'Coco')}
+            ${fieldHtml('founderImage', '創辦人照片網址（選填）', s.founderImage, { pickMedia: true, help: '可直接從媒體庫挑選，或填寫 HTTPS 網址。' })}
+            ${fieldHtml('founderBioZh', '中文創辦人介紹', s.founderBioZh, { type: 'textarea' })}
+            ${fieldHtml('founderBioEn', '英文創辦人介紹（選填）', s.founderBioEn, { type: 'textarea' })}
+            ${fieldHtml('founderSummaryZh', '首頁關於碳吉摘要（選填）', s.founderSummaryZh, { type: 'textarea', help: '留白時將自動顯示基本介紹。' })}
+            ${fieldHtml('founderSummaryEn', '英文首頁摘要（選填）', s.founderSummaryEn, { type: 'textarea' })}
+            ${fieldHtml('purpleZh', '中文紫色理念', s.purpleZh, { type: 'textarea' })}
+            ${fieldHtml('purpleEn', '英文紫色理念', s.purpleEn, { type: 'textarea' })}
+            ${fieldHtml('email', '對外聯絡信箱', s.email, { type: 'email', required: true, help: '不會影響管理員 Google 登入權限。' })}
+            ${fieldHtml('youtube', 'YouTube 頻道網址（選填）', s.youtube, { type: 'url' })}
+            ${fieldHtml('instagram', 'Instagram 網址（選填）', s.instagram, { type: 'url' })}
+            ${fieldHtml('threads', 'Threads 網址（選填）', s.threads, { type: 'url' })}
+            ${fieldHtml('notesShareBase', '文章分享服務網址（選填）', s.notesShareBase, { type: 'url', wide: true, help: '部署 shareNote Cloud Function 後填入網址；留白仍可分享一般官網連結。' })}
+          </div>
+          <div class="button-row">
+            <button type="submit" class="btn primary" value="apply">套用至草稿</button>
+            <button type="submit" class="btn subtle" value="save" ${state.busy ? 'disabled' : ''}>套用並立即儲存雲端草稿</button>
+          </div>
+        </form>`;
+    }
+
+    function notesPanel(tab) {
+      const kind = tab === 'media' ? 'media' : 'notes';
+      ensureLoaded(kind);
+      const res = state.loads[kind];
+      const subtitle = tab === 'notes'
+        ? '獨立儲存於筆記集合；發布文章不會立即寄信，本週公開文章會自動進入電子報預覽。'
+        : tab === 'noteCategories'
+          ? '分類可供前台篩選與整理學術／研究筆記，停用分類不會刪除既有文章。'
+          : '支援圖片（上限 25 MB）與影片（上限 500 MB）；媒體網址供公開文章讀取，請勿上傳私密檔案。';
+
+      let head = `
+        <div class="panel-head">
+          <div>
+            <h2>${TAB_LABELS[tab]}</h2>
+            <p>${subtitle}</p>
+          </div>
+          <button type="button" class="small-btn" data-n-action="reload" ${res.status === 'loading' ? 'disabled' : ''}>${res.status === 'loading' ? '讀取中…' : '重新讀取'}</button>
+        </div>`;
+
+      if (res.status === 'loading') return head + `<div class="card-box"><p role="status">正在載入${TAB_LABELS[tab]}…</p></div>`;
+      if (res.status === 'error') {
+        return head + `<div class="admin-banner error" role="alert">${esc(res.error)}</div><p class="help-text">其他後台功能不受影響；排解網路或權限後按「重新讀取」即可。</p>`;
+      }
+
+      if (tab === 'notes') {
+        const hasLocal = !!sessionStorage.getItem('tanji-note-local');
+        const q = state.noteSearch.trim().toLowerCase();
+        const rows = sortedNotes(state.notes).filter(n => !q || [n.titleZh, n.titleEn, n.author, ...(n.tags || [])].join(' ').toLowerCase().includes(q));
+        return head + `
+          <div class="button-row" style="margin-top:0;margin-bottom:18px;">
+            <button type="button" class="btn primary" data-n-action="new">＋ 新增碳吉筆記</button>
+            <button type="button" class="btn" data-n-action="backup">匯出筆記備份</button>
+            <label class="btn" style="cursor:pointer;">匯入筆記備份<input type="file" id="notes-import" accept=".json,application/json" hidden></label>
+            ${hasLocal ? '<button type="button" class="btn subtle" data-n-action="recover">還原本機暫存草稿</button>' : ''}
+          </div>
+          <div class="filter-bar">
+            <input id="admin-note-query" type="search" value="${esc(state.noteSearch)}" placeholder="搜尋文章標題、作者或標籤…">
+          </div>
+          <div class="record-list">
+            ${rows.length ? rows.map(n => {
+              const cat = state.noteCategories.find(c => c.id === n.categoryId);
+              return `
+                <article class="record-item">
+                  <div>
+                    <h3><span class="badge ${n.live ? 'published' : 'draft'}">${n.live ? '已公開' : '草稿'}</span>${esc(noteText(n, 'title') || '未命名筆記')}</h3>
+                    <p class="record-meta">${esc(n.author || 'Coco')} · ${esc(cat ? cat.titleZh : '未分類')} · ${esc(NOTE_FORMATS[n.format]?.[0] || '一般筆記')} · ${esc(n.publishedAt ? formatTime(n.publishedAt).slice(0, 10) : '尚未發布')}</p>
+                  </div>
+                  <div class="record-actions">
+                    <button type="button" class="small-btn" data-n-edit="${esc(n.id)}">編輯</button>
+                    ${n.live ? `<a class="small-btn" href="./index.html#/notes/${esc(n.id)}" target="_blank" rel="noopener">查看↗</a><button type="button" class="small-btn danger" data-n-unpublish="${esc(n.id)}">下架</button>` : ''}
+                  </div>
+                </article>`;
+            }).join('') : '<div class="empty-state">目前尚無筆記，點擊「新增碳吉筆記」開始累積你的思考與研究。</div>'}
+          </div>`;
+      }
+
+      if (tab === 'noteCategories') {
+        const cats = sorted(state.noteCategories);
+        return head + `
+          <div class="button-row" style="margin-top:0;margin-bottom:18px;">
+            <button type="button" class="btn primary" data-n-action="new-category">＋ 新增分類</button>
+          </div>
+          <div class="record-list">
+            ${cats.length ? cats.map(c => `
+              <article class="record-item">
+                <div>
+                  <h3>${c.archived ? '<span class="badge archived">已停用</span>' : '<span class="badge published">啟用中</span>'}${esc(c.titleZh)}</h3>
+                  <p class="record-meta">${esc(c.titleEn || '(無英文名稱)')} · ID：${esc(c.id)} · 排序：${Number(c.order) || 0}</p>
+                </div>
+                <div class="record-actions">
+                  <button type="button" class="small-btn" data-n-category="${esc(c.id)}">編輯</button>
+                </div>
+              </article>`).join('') : '<div class="empty-state">尚無分類，建議可建立「永續研究」、「氣候政策」或「競賽實作紀錄」。</div>'}
+          </div>`;
+      }
+
+      // 媒體管理
+      return head + `
+        <div class="card-box">
+          <div class="button-row" style="margin-top:0;">
+            <label class="btn primary" style="cursor:pointer;">＋ 上傳圖片／影片<input id="library-upload" type="file" accept="${esc(MEDIA_ACCEPT)}" multiple hidden></label>
+            <span id="library-progress" class="help-text" style="margin:0;" role="status"></span>
+          </div>
+          <div class="media-grid">
+            ${mediaCardsHtml(false)}
+          </div>
+        </div>`;
+    }
+
+    function mediaCardsHtml(picking) {
+      if (!state.media.length) return '<div class="empty-state" style="grid-column:1/-1;">目前沒有已上傳的媒體檔案。</div>';
+      return state.media.map(m => `
+        <article class="media-card">
+          ${m.kind === 'image'
+            ? `<img class="media-thumb" src="${esc(m.url)}" alt="" loading="lazy">`
+            : '<div class="video-thumb">🎬 影片檔案</div>'}
+          <h3>${esc(m.name)}</h3>
+          <p>${m.kind === 'video' ? '影片' : '圖片'} · ${(Number(m.size || 0) / 1024 / 1024).toFixed(2)} MB</p>
+          <div class="record-actions" style="margin-top:auto;">
+            ${picking
+              ? `<button type="button" class="small-btn active" data-pick-media="${esc(m.id)}">選擇此檔案</button>`
+              : `<button type="button" class="small-btn" data-copy-media="${esc(m.id)}">複製網址</button><a class="small-btn" href="${esc(m.url)}" target="_blank" rel="noopener">開啟原檔↗</a>`}
+          </div>
+        </article>`).join('');
+    }
+
+    function newsletterPanel() {
+      ensureLoaded('newsletter');
+      const res = state.loads.newsletter;
+      const head = `
+        <div class="panel-head">
+          <div>
+            <h2>本週電子報管理</h2>
+            <p>自動彙整當週公開的碳吉筆記並套用深紫信件版型，經你預覽確認後才於週一上午 8 點寄送。</p>
+          </div>
+          <button type="button" class="small-btn" data-week="refresh" ${res.status === 'loading' || state.busy ? 'disabled' : ''}>重新讀取</button>
+        </div>`;
+
+      if (res.status === 'loading') return head + '<div class="card-box"><p role="status">正在自動彙整本週電子報預覽…</p></div>';
+      if (res.status === 'error') {
+        return head + `<div class="admin-banner error" role="alert">${esc(res.error)}</div><p class="help-text">若尚未部署 Cloud Functions（newsletterAdmin），部署完成後此頁即可自動連線預覽。</p>`;
+      }
+
+      const d = state.newsletterData;
+      const issue = d.issue;
+      const p = d.period;
+      const labels = {
+        draft: '尚未確認，不會寄送',
+        approved: '已確認，等待排程寄送',
+        sending: '正在寄送',
+        partial: '系統補寄處理中',
+        needs_review: '有寄送結果待核對',
+        sent: '本期已寄出',
+        skipped: '本期跳過',
+        blocked: '寄送已暫停',
+        cancelled: '本期已取消'
+      };
+      return head + `
+        <div class="card-box">
+          <p><strong>狀態：</strong>${esc(labels[issue.status] || issue.status)}（共 ${issue.items.length} 篇文章）</p>
+          <p><strong>收錄區間：</strong>${esc(formatTime(p.startAtMs))} ～ ${esc(formatTime(p.endAtMs))} 前（臺北時間）</p>
+          <p><strong>預計寄送：</strong>${esc(formatTime(p.scheduledAtMs))}</p>
+          ${d.changed ? '<div class="admin-banner" style="margin:14px 0 0;">文章清單或內容已有更新，請重新確認預覽後再按一次「確認本週寄送」。</div>' : ''}
+          ${issue.items.length ? `
+            <iframe class="week-frame" title="本週電子報預覽" sandbox="" srcdoc="${esc(d.html)}"></iframe>
+            <div class="button-row">
+              <button type="button" class="btn" data-week="test" ${state.busy ? 'disabled' : ''}>寄測試信給我</button>
+              <button type="button" class="btn primary" data-week="approve" ${state.busy || !d.canApprove ? 'disabled' : ''}>${p.scheduledAtMs <= Date.now() ? '確認補寄本週電子報' : '確認本週寄送'}</button>
+              ${issue.status === 'approved' && !issue.firstSentAtMs ? `<button type="button" class="btn danger" data-week="cancel" ${state.busy ? 'disabled' : ''}>取消本週寄送</button>` : ''}
+            </div>
+            <p class="help-text">測試信只會寄給管理員信箱，不會啟動正式群發；未按確認前，即使到達週一上午 8 點也不會寄出。</p>
+          ` : '<div class="empty-state" style="margin-top:16px;">這一週目前沒有可寄送的公開文章，系統不會寄出空信。</div>'}
+          ${issue.counts ? `<p class="help-text">寄送統計：已接受 ${issue.counts.sent} · 待寄 ${issue.counts.pending} · 失敗 ${issue.counts.failed} · 待核對 ${issue.counts.unknown}</p>` : ''}
+          ${['needs_review', 'blocked'].includes(issue.status) ? `<div class="admin-banner error" style="margin-top:14px;">${esc(issue.error || '有郵件寄送結果無法確認，已暫停自動重寄以避免重複寄信。')}</div>` : ''}
+        </div>`;
+    }
+
+    function inquiriesPanel() {
+      return `
+        <div class="panel-head">
+          <div>
+            <h2>聯絡訊息</h2>
+            <p>顯示最近 100 筆官網訪客來信，完整資料保留於 Firebase Firestore。</p>
+          </div>
+          <button type="button" class="small-btn" data-action="load-inquiries" ${state.busy ? 'disabled' : ''}>重新讀取</button>
+        </div>
+        ${!state.inquiriesLoaded
+          ? '<div class="card-box"><p>點擊右上角「重新讀取」以載入訪客聯絡訊息。</p></div>'
+          : !state.inquiries.length
+            ? '<div class="empty-state">目前沒有收到聯絡訊息。</div>'
+            : '<div class="record-list">' + state.inquiries.map(x => `
+              <article class="card-box" style="margin-bottom:0;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+                  <div>
+                    <h3><span class="badge ${x.status === 'read' ? '' : 'new'}">${x.status === 'read' ? '已讀' : '新訊息'}</span>${esc(x.subject)}</h3>
+                    <p class="record-meta">${esc(formatTime(x.createdAt))} · ${esc(x.name)}${x.organization ? ' · ' + esc(x.organization) : ''}</p>
+                    <p class="record-meta"><a style="color:var(--purple-light);text-decoration:underline;" href="mailto:${esc(x.email)}">${esc(x.email)}</a></p>
+                  </div>
+                  <button type="button" class="small-btn" data-toggle-inquiry="${esc(x.id)}" data-next-status="${x.status === 'read' ? 'new' : 'read'}">${x.status === 'read' ? '標記未讀' : '標記已讀'}</button>
+                </div>
+                <p style="margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);">${esc(x.message)}</p>
+              </article>`).join('') + '</div>'}`;
+    }
+
+    function historyPanel() {
+      return `
+        <div class="panel-head">
+          <div>
+            <h2>版本紀錄與 JSON 備份</h2>
+            <p>每次發布官網都會自動建立還原點；還原只會套用至草稿，經你確認發布後才影響官網。</p>
+          </div>
+          <button type="button" class="small-btn" data-action="history" ${state.busy ? 'disabled' : ''}>讀取發布紀錄</button>
+        </div>
+        <div class="card-box">
+          <h3>JSON 完整備份與批次匯入</h3>
+          <p>匯出目前完整草稿（含未公開與封存資料），或匯入先前的 JSON 備份檔。</p>
+          <div class="button-row">
+            <button type="button" class="btn primary" data-action="export">下載 JSON 備份</button>
+            <label class="btn" style="cursor:pointer;">匯入整站備份<input id="backup-file" type="file" accept="application/json,.json" hidden></label>
+            <button type="button" class="btn subtle" data-action="quick-import">批次新增作品／競賽 JSON</button>
+          </div>
+        </div>
+        <div class="record-list">
+          ${state.history.length ? state.history.map(h => `
+            <article class="record-item">
+              <div>
+                <h3>發布版本 v${h.revision}</h3>
+                <p class="record-meta">${esc(formatTime(h.updatedAt))} · ${esc(h.updatedBy || '')}</p>
+              </div>
+              <button type="button" class="small-btn" data-restore-version="${esc(h.id)}" ${state.busy ? 'disabled' : ''}>還原至草稿</button>
+            </article>`).join('') : '<div class="empty-state">點擊「讀取發布紀錄」查看最近 15 筆歷史版本。</div>'}
+        </div>`;
+    }
+
+    function activePanelHtml() {
+      const t = state.tab;
+      if (t === 'overview') return overviewPanel();
+      if (TYPES.includes(t)) return collectionPanel(t);
+      if (t === 'settings') return settingsPanel();
+      if (['notes', 'noteCategories', 'media'].includes(t)) return notesPanel(t);
+      if (t === 'newsletter') return newsletterPanel();
+      if (t === 'inquiries') return inquiriesPanel();
+      if (t === 'history') return historyPanel();
+      return '';
+    }
+
+    function render() {
+      const authed = isAuthorized();
+      let mainBody = '';
+
+      if (!authed) {
+        mainBody = `
+          <section class="login-panel">
+            <p class="eyebrow">TanJi Admin</p>
+            <h2>TanJi 碳吉官網管理後台</h2>
+            <p>請使用 <span class="login-email">${ADMIN_EMAIL}</span> 的 Google 帳號登入，所有資料讀寫與發布權限皆由 Firebase 規則保護。</p>
+            ${state.user ? '<p style="color:var(--danger);">目前登入帳號沒有管理員權限，請先登出並切換帳號。</p>' : ''}
+            <div class="button-row">
+              <button type="button" class="btn primary" data-action="${state.user ? 'logout' : 'login'}" ${(!state.ready || state.busy) ? 'disabled' : ''}>${state.user ? '登出並切換帳號' : '使用 Google 帳號登入'}</button>
+              <button type="button" class="btn subtle" data-action="enter-demo">先在本機體驗後台介面</button>
+            </div>
+            <p class="help-text">正式使用前請確認 Firebase Authentication 授權網域已加入 tanji.tw 與 tanji2026.github.io，且已發布 firestore.rules 與 storage.rules。</p>
+          </section>`;
+      } else if (!state.content) {
+        mainBody = `
+          <div class="card-box">
+            <h3>尚未載入官網內容</h3>
+            <p>請確認網路與 Firebase 規則後點擊重新讀取。</p>
+            <div class="button-row">
+              <button type="button" class="btn primary" data-action="reload">重新讀取</button>
+              <button type="button" class="btn" data-action="logout">登出</button>
+            </div>
+          </div>`;
+      } else {
+        mainBody = `<div class="admin-layout">${sidebarHtml()}<section class="admin-panel">${activePanelHtml()}</section></div>`;
+      }
+
+      document.getElementById('admin-app').innerHTML =
+        headerHtml() +
+        '<main class="container admin-main">' +
+        (state.banner?.text ? `<div class="admin-banner ${state.banner.kind || ''}" role="status" aria-live="polite"><span>${esc(state.banner.text)}</span></div>` : '') +
+        mainBody +
+        '</main>';
+    }
+
+    /* =========================================================
+       9. 編輯器對話框：一般資料（作品／成果／動態／主題）與批次匯入
+       ========================================================= */
+    function openRecordEditor(id) {
+      const type = state.tab;
+      const existing = id ? state.content[type].find(r => r.id === id) : null;
+      const r = existing ? clone(existing) : {
+        id: type.slice(0, 1) + '-' + crypto.randomUUID().slice(0, 10),
+        titleZh: '', titleEn: '', descriptionZh: '', descriptionEn: '', detailZh: '', detailEn: '',
+        visibility: 'draft', archived: false, order: nextOrder(state.content[type]),
+        year: String(new Date().getFullYear()),
+        date: new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' }),
+        url: '', image: '', tagsZh: [], tagsEn: [], category: 'climate',
+        featured: false, winner: false, kind: 'project', projectId: '',
+        organizerZh: '', organizerEn: '', resultZh: '', resultEn: ''
+      };
+      currentRecordEditor = { type, id: id || null, record: r };
+
+      let fields = fieldHtml('titleZh', '中文名稱／標題', r.titleZh, { required: true }) +
+        fieldHtml('titleEn', '英文名稱／標題', r.titleEn, { required: true });
+
+      if (type === 'projects' || type === 'news' || type === 'topics') {
+        fields += fieldHtml('descriptionZh', '中文簡介', r.descriptionZh, { type: 'textarea' }) +
+          fieldHtml('descriptionEn', '英文簡介', r.descriptionEn, { type: 'textarea' });
+      }
+      if (type === 'projects') {
+        fields += fieldHtml('detailZh', '中文完整介紹', r.detailZh, { type: 'textarea' }) +
+          fieldHtml('detailEn', '英文完整介紹', r.detailEn, { type: 'textarea' }) +
+          selectHtml('category', '作品分類', r.category, [['climate', '氣候與環境'], ['finance', '金融與永續'], ['learning', '互動教育與地方參與']]) +
+          fieldHtml('year', '年度', r.year) +
+          fieldHtml('tagsZh', '中文標籤（以逗號分隔）', (r.tagsZh || []).join('，')) +
+          fieldHtml('tagsEn', '英文標籤（以逗號分隔）', (r.tagsEn || []).join(', '));
+      }
+      if (type === 'awards') {
+        fields += fieldHtml('organizerZh', '中文主辦單位', r.organizerZh) +
+          fieldHtml('organizerEn', '英文主辦單位', r.organizerEn) +
+          fieldHtml('resultZh', '中文獲獎／入圍結果', r.resultZh, { required: true }) +
+          fieldHtml('resultEn', '英文獲獎／入圍結果', r.resultEn, { required: true }) +
+          fieldHtml('year', '年度', r.year) +
+          fieldHtml('date', '紀錄日期', r.date, { help: '例如 2026-06-05 或 2026-06' });
+      }
+      if (type === 'news') {
+        fields += fieldHtml('date', '發布日期', r.date, { type: 'date', required: true }) +
+          selectHtml('kind', '動態類型', r.kind, [['project', '作品更新'], ['competition', '參賽消息']]);
+      }
+      if (type === 'awards' || type === 'news') {
+        fields += selectHtml('projectId', '對應作品（選填）', r.projectId || '', [['', '不指定'], ...state.content.projects.map(p => [p.id, p.titleZh])], true);
+      }
+      if (type === 'projects' || type === 'awards') {
+        fields += fieldHtml('url', type === 'projects' ? '作品網站網址' : '官方紀錄網址', r.url, { type: 'url', wide: true, help: '請填寫完整 HTTPS 網址，無網址可留白。' }) +
+          fieldHtml('image', '封面／成果圖片網址', r.image, { wide: true, pickMedia: true, help: '可從媒體庫挑選、貼上 HTTPS 圖片網址，或使用儲存庫圖片路徑 ./assets/images/檔名.jpg。' });
+      }
+      fields += fieldHtml('order', '排序（數字越小越前面）', r.order, { type: 'number' }) +
+        selectHtml('visibility', '內容狀態', r.visibility, [['draft', '草稿（僅後台可見）'], ['published', '公開（發布後上線）']]);
+      if (type === 'projects') fields += checkHtml('featured', '列為首頁精選作品', r.featured);
+      if (type === 'awards') fields += checkHtml('winner', '以獲獎樣式呈現（金邊徽章）', r.winner);
+
+      const d = document.getElementById('editor-dialog');
+      d.innerHTML = `
+        <form id="editor-form">
+          <div class="dialog-head">
+            <h2>${id ? '編輯' : '新增'}${TAB_LABELS[type]}</h2>
+            <button type="button" class="close-dialog" data-close-editor aria-label="關閉">×</button>
+          </div>
+          <div class="dialog-body">
+            <p class="help-text" style="margin:0 0 18px;">ID：${esc(r.id)}。點擊套用會加入目前草稿，記得按右上角「儲存草稿」或「發布官網」同步雲端。</p>
+            <div class="form-grid">${fields}</div>
+            <p class="form-error" id="editor-error" role="alert"></p>
+          </div>
+          <div class="dialog-footer">
+            <button type="button" class="btn" data-close-editor>取消</button>
+            <button type="submit" class="btn primary">套用至草稿</button>
+          </div>
+        </form>`;
+      d.showModal();
+    }
+
+    async function openQuickImportModal() {
+      const sample = JSON.stringify({
+        projects: [{
+          id: 'tj10',
+          category: 'climate',
+          titleZh: '新競賽作品名稱',
+          titleEn: 'New Project Title',
+          descriptionZh: '簡短中文說明',
+          descriptionEn: 'Short English description',
+          url: 'https://tanji.tw/',
+          image: './assets/images/tj1.jpg',
+          year: '2026',
+          visibility: 'draft'
+        }]
+      }, null, 2);
+
+      const res = await openFormModal({
+        title: '批次匯入作品／競賽／動態（JSON）',
+        okText: '匯入至草稿',
+        fieldsHtml: `
+          <p class="help-text" style="margin:0 0 12px;">可貼上包含 <code>projects</code>、<code>awards</code>、<code>news</code> 或 <code>topics</code> 陣列的 JSON，會依 ID 合併新增至草稿（不會立即覆蓋正式官網）。</p>
+          <label class="field wide">
+            <span>貼上 JSON 內容</span>
+            <textarea name="raw" style="min-height:240px;font-family:ui-monospace,monospace;font-size:13px;" placeholder="${esc(sample)}"></textarea>
+          </label>`,
+        validate(data) {
+          let parsed;
+          try { parsed = JSON.parse(data.raw || ''); }
+          catch { throw Error('JSON 格式解析失敗，請檢查括號與逗號。'); }
+          if (!parsed || typeof parsed !== 'object') throw Error('請貼上 JSON 物件。');
+          let added = 0;
+          const next = clone(state.content);
+          for (const type of TYPES) {
+            if (!Array.isArray(parsed[type])) continue;
+            for (const item of parsed[type]) {
+              const id = String(item.id || (type.slice(0, 1) + '-' + crypto.randomUUID().slice(0, 8))).trim();
+              if (!/^[a-zA-Z0-9_-]{1,80}$/.test(id)) throw Error('無效 ID：' + id);
+              const record = {
+                visibility: 'draft',
+                archived: false,
+                order: nextOrder(next[type]),
+                ...item,
+                id
+              };
+              const idx = next[type].findIndex(x => x.id === id);
+              if (idx >= 0) next[type][idx] = { ...next[type][idx], ...record };
+              else next[type].push(record);
+              added++;
+            }
+          }
+          if (!added) throw Error('JSON 內未找到任何 projects / awards / news / topics 項目。');
+          validateContent(next, false);
+          return { next, added };
+        }
+      });
+
+      if (res) {
+        state.content = res.next;
+        state.dirty = true;
+        setBanner(`已批次匯入 ${res.added} 筆資料至本機草稿，確認後請儲存草稿或發布。`, 'ok');
+        showToast(`成功匯入 ${res.added} 筆至草稿`, 'ok');
+        render();
+      }
+    }
+
+    /* =========================================================
+       10. 碳吉筆記視覺化編輯器（免 prompt/confirm/alert）
+       ========================================================= */
+    function openNoteEditor(input) {
+      editingNote = input ? clone(input) : {
+        id: 'note-' + Date.now().toString(36),
+        titleZh: '', titleEn: '', summaryZh: '', summaryEn: '',
+        bodyZh: '<p><br></p>', bodyEn: '', author: 'Coco',
+        format: 'article', categoryId: '', tags: [],
+        cover: '', coverAlt: '', sourceTitle: '', sourceName: '',
+        sourceDate: '', sourceUrl: '', revision: 0, publishedAt: '', createdAt: ''
+      };
+      noteDirty = false;
+      noteBusy = false;
+      noteLang = 'zh';
+      savedRange = null;
+      activeEditorNode = null;
+
+      const n = editingNote;
+      const d = document.getElementById('note-editor');
+      d.innerHTML = `
+        <form id="note-editor-form">
+          <div class="dialog-head">
+            <h2>${n.revision ? '編輯碳吉筆記' : '新增碳吉筆記'}</h2>
+            <button type="button" class="close-dialog" data-n-close aria-label="關閉筆記編輯器">×</button>
+          </div>
+          <div class="dialog-body">
+            <div class="form-grid">
+              ${fieldHtml('titleZh', '中文標題', n.titleZh, { extra: 'maxlength="200"' })}
+              ${fieldHtml('titleEn', '英文標題（選填）', n.titleEn, { extra: 'maxlength="200"' })}
+              ${fieldHtml('author', '作者', n.author || 'Coco', { extra: 'maxlength="100"' })}
+              ${selectHtml('format', '文章格式', n.format || 'article', Object.entries(NOTE_FORMATS).map(([k, v]) => [k, v[0]]))}
+              ${selectHtml('categoryId', '文章分類', n.categoryId || '', [['', '未分類'], ...sorted(state.noteCategories).filter(c => !c.archived || c.id === n.categoryId).map(c => [c.id, c.titleZh])])}
+              ${fieldHtml('tags', '標籤（以逗號分隔）', (n.tags || []).join('，'))}
+              ${fieldHtml('id', '文章網址代稱（Slug）', n.id, { required: true, extra: n.revision ? 'readonly' : 'pattern="[a-zA-Z0-9_-]{1,80}"' })}
+              ${fieldHtml('publishedAt', '發布時間（留白將於首次發布自動填入）', n.publishedAt ? toLocalDatetimeInput(n.publishedAt) : '', { type: 'datetime-local' })}
+              ${fieldHtml('summaryZh', '中文摘要（將顯示於列表與電子報）', n.summaryZh || '', { type: 'textarea', extra: 'maxlength="1000"' })}
+              ${fieldHtml('summaryEn', '英文摘要（選填）', n.summaryEn || '', { type: 'textarea', extra: 'maxlength="1000"' })}
+              ${fieldHtml('cover', '封面圖片網址', n.cover || '', { pickMedia: true })}
+              ${fieldHtml('coverAlt', '封面圖片替代文字', n.coverAlt || '')}
+              <div class="field wide">
+                <div class="button-row" style="margin-top:0;">
+                  <button type="button" class="small-btn" data-n-cover-upload>上傳封面圖片</button>
+                  <input id="cover-file" type="file" accept="image/*,.heic,.heif,.tif,.tiff,.avif,.jxl" hidden>
+                </div>
+              </div>
+            </div>
+
+            <fieldset class="note-news-fields" ${n.format === 'news' ? '' : 'hidden'}>
+              <legend>新聞來源資訊</legend>
+              <div class="form-grid">
+                ${fieldHtml('sourceTitle', '新聞標題', n.sourceTitle || '')}
+                ${fieldHtml('sourceName', '來源媒體', n.sourceName || '')}
+                ${fieldHtml('sourceDate', '報導日期', n.sourceDate || '', { type: 'date' })}
+                ${fieldHtml('sourceUrl', '原文網址', n.sourceUrl || '', { type: 'url' })}
+              </div>
+            </fieldset>
+
+            <div class="editor-lang-bar">
+              <div class="editor-lang-tabs">
+                <button type="button" class="small-btn active" data-edit-language="zh" aria-pressed="true">中文內文</button>
+                <button type="button" class="small-btn" data-edit-language="en" aria-pressed="false">英文內文（選填）</button>
+              </div>
+              <span id="note-word-count" class="word-count"></span>
+            </div>
+
+            <div class="rich-toolbar" role="toolbar" aria-label="文章排版工具">
+              <button type="button" data-rich="bold"><b>粗體</b></button>
+              <button type="button" data-rich="italic">斜體</button>
+              <button type="button" data-rich="underline">底線</button>
+              <span class="tb-sep"></span>
+              <button type="button" data-block="p">段落</button>
+              <button type="button" data-block="h2">大標題</button>
+              <button type="button" data-block="h3">小標題</button>
+              <button type="button" data-block="blockquote">引用</button>
+              <button type="button" data-rich="insertUnorderedList">項目清單</button>
+              <button type="button" data-rich="insertOrderedList">編號清單</button>
+              <span class="tb-sep"></span>
+              <button type="button" data-rich="justifyLeft">靠左</button>
+              <button type="button" data-rich="justifyCenter">置中</button>
+              <button type="button" data-rich="justifyRight">靠右</button>
+              <button type="button" data-rich="undo">復原</button>
+              <button type="button" data-rich="redo">重做</button>
+              <span class="tb-sep"></span>
+              <button type="button" data-insert-link>連結</button>
+              <button type="button" data-insert-table>插入表格</button>
+              <button type="button" data-table-action="row">＋列</button>
+              <button type="button" data-table-action="column">＋欄</button>
+              <button type="button" data-table-action="delete-row">－列</button>
+              <button type="button" data-table-action="delete-column">－欄</button>
+              <button type="button" data-table-action="delete">移除表格</button>
+              <span class="tb-sep"></span>
+              <button type="button" data-upload-inline>上傳圖片／影片</button>
+              <button type="button" data-open-media-body>媒體庫</button>
+              <button type="button" data-media-url>外部媒體網址</button>
+              <button type="button" data-youtube>YouTube</button>
+              <button type="button" data-media-size>調整圖影寬度</button>
+            </div>
+            <input id="inline-media-file" type="file" accept="${esc(MEDIA_ACCEPT)}" multiple hidden>
+            <div id="note-body-zh" class="rich-editor note-body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="中文文章內文">${sanitizeHtml(n.bodyZh)}</div>
+            <div id="note-body-en" class="rich-editor note-body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="英文文章內文" hidden>${sanitizeHtml(n.bodyEn)}</div>
+            <p class="help-text">提示：直接點擊內文中的圖片或表格即可選取，再使用「調整圖影寬度」或「＋列／＋欄」工具。系統會自動於瀏覽器暫存，避免意外關閉遺失草稿。</p>
+            <p id="note-upload-progress" class="help-text" role="status"></p>
+            <p id="note-editor-error" class="form-error" role="alert"></p>
+          </div>
+          <div class="dialog-footer">
+            <button type="button" class="btn" data-n-close>取消</button>
+            <button type="button" class="btn" data-note-preview>預覽文章</button>
+            <button type="submit" class="btn subtle" value="draft">儲存文章草稿</button>
+            <button type="submit" class="btn primary" value="publish">發布文章</button>
+          </div>
+        </form>`;
+
+      d.oncancel = async e => {
+        e.preventDefault();
+        await tryCloseNoteEditor();
+      };
+      d.showModal();
+      updateNoteWordCount();
+    }
+
+    async function tryCloseNoteEditor() {
+      if (noteBusy) return;
+      if (noteDirty) {
+        const ok = await openConfirm({
+          title: '尚未儲存的筆記變更',
+          bodyHtml: '<p>目前編輯中的筆記尚未儲存到雲端，確定要關閉嗎？（本機暫存仍會保留）</p>',
+          okText: '確定關閉',
+          danger: true
+        });
+        if (!ok) return;
+      }
+      document.getElementById('note-editor').close();
+      editingNote = null;
+      noteDirty = false;
+    }
+
+    function collectNote() {
+      const form = document.getElementById('note-editor-form');
+      const data = new FormData(form);
+      const n = { ...editingNote };
+      for (const [k, v] of data.entries()) n[k] = String(v).trim();
+      n.tags = String(data.get('tags') || '').split(/[,，\n]/).map(x => x.trim()).filter(Boolean);
+      n.publishedAt = n.publishedAt ? new Date(n.publishedAt).toISOString() : '';
+      n.bodyZh = document.getElementById('note-body-zh').innerHTML;
+      n.bodyEn = document.getElementById('note-body-en').innerHTML;
+      return n;
+    }
+
+    function updateNoteWordCount() {
+      const el = document.getElementById('note-word-count');
+      const box = document.getElementById('note-body-' + noteLang);
+      if (!el || !box) return;
+      const chars = (box.textContent || '').replace(/\s+/g, '').length;
+      el.textContent = (noteLang === 'zh' ? '中文' : '英文') + '內文約 ' + chars + ' 字';
+    }
+
+    function markNoteDirty() {
+      noteDirty = true;
+      updateNoteWordCount();
+      clearTimeout(localNoteTimer);
+      localNoteTimer = setTimeout(() => {
+        try {
+          if (editingNote && document.getElementById('note-editor-form')) {
+            sessionStorage.setItem('tanji-note-local', JSON.stringify(collectNote()));
+          }
+        } catch {}
+      }, 400);
+    }
+
+    function rememberSelection() {
+      const ed = document.getElementById('note-body-' + noteLang);
+      const sel = window.getSelection();
+      if (sel?.rangeCount && ed?.contains(sel.anchorNode)) {
+        savedRange = sel.getRangeAt(0).cloneRange();
+      }
+    }
+
+    function restoreSelection() {
+      const ed = document.getElementById('note-body-' + noteLang);
+      ed.focus();
+      const sel = window.getSelection();
+      if (savedRange && ed.contains(savedRange.commonAncestorContainer)) {
+        sel.removeAllRanges();
+        sel.addRange(savedRange);
+      } else {
+        const range = document.createRange();
+        range.selectNodeContents(ed);
+        range.collapse(false);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    }
+
+    function insertEditorHtml(html) {
+      restoreSelection();
+      document.execCommand('insertHTML', false, sanitizeHtml(html));
+      rememberSelection();
+      markNoteDirty();
+    }
+
+    function highlightEditorElement(target) {
+      const ed = document.getElementById('note-body-' + noteLang);
+      if (!ed) return;
+      ed.querySelectorAll('.editor-selected').forEach(el => el.classList.remove('editor-selected'));
+      const node = target?.closest?.('figure,table');
+      if (node && ed.contains(node)) {
+        node.classList.add('editor-selected');
+        activeEditorNode = node;
+      } else {
+        activeEditorNode = null;
+      }
+    }
+
+    function getTargetTable() {
+      if (activeEditorNode?.tagName === 'TABLE' && activeEditorNode.isConnected) return activeEditorNode;
+      restoreSelection();
+      const node = window.getSelection()?.anchorNode;
+      const el = node?.nodeType === 1 ? node : node?.parentElement;
+      return el?.closest('table') || null;
+    }
+
+    function applyTableAction(action) {
+      const table = getTargetTable();
+      const errEl = document.getElementById('note-editor-error');
+      if (!table) {
+        errEl.textContent = '請先點擊或將游標移至要編輯的表格內。';
+        return;
+      }
+      errEl.textContent = '';
+      const sel = window.getSelection();
+      const anchorEl = sel?.anchorNode ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement) : null;
+      const cell = anchorEl?.closest('td,th');
+      const row = cell?.parentElement;
+
+      if (action === 'delete') {
+        table.remove();
+        activeEditorNode = null;
+      } else if (action === 'row') {
+        const newRow = table.insertRow((row?.rowIndex ?? table.rows.length - 1) + 1);
+        const colCount = table.rows[0]?.cells.length || 2;
+        for (let i = 0; i < colCount; i++) newRow.insertCell().innerHTML = '<br>';
+      } else if (action === 'column') {
+        for (const r of table.rows) {
+          const pos = Math.min((cell?.cellIndex ?? r.cells.length - 1) + 1, r.cells.length);
+          r.insertCell(pos).innerHTML = '<br>';
+        }
+      } else if (action === 'delete-row') {
+        const targetRow = row || table.rows[table.rows.length - 1];
+        if (table.rows.length <= 1) table.remove();
+        else targetRow?.remove();
+      } else if (action === 'delete-column') {
+        const colIdx = cell ? cell.cellIndex : (table.rows[0]?.cells.length || 1) - 1;
+        if ((table.rows[0]?.cells.length || 1) <= 1) table.remove();
+        else for (const r of table.rows) r.cells[colIdx]?.remove();
+      }
+      markNoteDirty();
+    }
+
+    /* =========================================================
+       11. 媒體選擇器與檔案上傳
+       ========================================================= */
+    function renderMediaPicker() {
+      const d = document.getElementById('media-picker');
+      const res = state.loads.media;
+      const body = res.status === 'ready'
+        ? '<div class="media-grid">' + mediaCardsHtml(true) + '</div>'
+        : res.status === 'error'
+          ? `<div class="admin-banner error">${esc(res.error)}</div><button type="button" class="small-btn" data-retry-picker>重新讀取媒體</button>`
+          : '<p role="status">正在讀取媒體庫…</p>';
+      d.innerHTML =
+        '<div class="dialog-head"><h2>從媒體庫選擇檔案</h2><button type="button" class="close-dialog" data-close-media aria-label="關閉">×</button></div>' +
+        '<div class="dialog-body">' + body + '</div>';
+    }
+
+    function openMediaPicker(onSelect) {
+      mediaPickerCallback = onSelect;
+      ensureLoaded('media');
+      renderMediaPicker();
+      document.getElementById('media-picker').showModal();
+    }
+
+    async function handleMediaUpload(files, target) {
+      if (!files.length || noteBusy) return;
+      const progress = document.getElementById(target === 'library' ? 'library-progress' : 'note-upload-progress');
+      noteBusy = true;
+      const formButtons = document.querySelectorAll('#note-editor-form button');
+      formButtons.forEach(b => (b.disabled = true));
+      try {
+        for (const file of files) {
+          const info = fileInfo(file);
+          if (target === 'cover' && info.kind !== 'image') throw Error('封面僅支援圖片檔案。');
+          let media;
+          if (state.demoMode) {
+            media = {
+              id: crypto.randomUUID(),
+              name: file.name,
+              url: URL.createObjectURL(file),
+              kind: info.kind,
+              size: file.size
+            };
+          } else {
+            media = await Cloud.uploadMedia(file, pct => {
+              if (progress) progress.textContent = `正在上傳 ${file.name}… ${pct}%`;
+            });
+          }
+          state.media.unshift(media);
+          if (target === 'cover') {
+            const coverInput = document.querySelector('#note-editor-form [name="cover"]');
+            if (coverInput) coverInput.value = media.url;
+            markNoteDirty();
+          } else if (target === 'body') {
+            insertEditorHtml(mediaHTML(media));
+          }
+          showToast('已上傳 ' + file.name, 'ok');
+          if (progress) progress.textContent = '已完成上傳：' + file.name;
+        }
+        if (target === 'library') render();
+      } catch (err) {
+        const msg = Cloud.errorMessage(err);
+        if (progress) progress.textContent = msg;
+        showToast(msg, 'error');
+      } finally {
+        noteBusy = false;
+        formButtons.forEach(b => (b.disabled = false));
+      }
+    }
+
+    /* =========================================================
+       12. 雲端操作（載入、儲存草稿、發布、筆記與電子報）
+       ========================================================= */
+    async function runBusy(task) {
+      if (state.busy) return;
+      state.busy = true;
+      render();
+      try {
+        await task();
+      } catch (err) {
+        const msg = Cloud.errorMessage(err);
+        setBanner(msg, 'error');
+        showToast(msg, 'error');
+      } finally {
+        state.busy = false;
+        render();
+      }
+    }
+
+    function flushSettingsForm() {
+      const form = document.getElementById('settings-form');
+      if (!form || !settingsDirty) return true;
+      if (!form.reportValidity()) return false;
+      for (const [k, v] of new FormData(form).entries()) {
+        state.content.settings[k] = String(v).trim();
+      }
+      state.dirty = true;
+      settingsDirty = false;
+      return true;
+    }
+
+    async function reloadCloud() {
+      if (state.demoMode) {
+        state.content = clone(TANJI_SEED);
+        state.dirty = false;
+        setBanner('已重設本機體驗資料。', 'ok');
+        return;
+      }
+      const loaded = await Cloud.loadAdmin();
+      const chosen = loaded.draft || loaded.live;
+      let base = clone(TANJI_SEED);
+      if (loaded.live) base = mergeContent(base, loaded.live.content);
+      state.content = chosen ? mergeContent(base, chosen.content) : base;
+      state.draftRevision = loaded.draft?.revision || 0;
+      state.publicRevision = loaded.live?.revision || 0;
+      const restored = chosen ? TYPES.filter(t => state.content[t].length > (chosen.content[t]?.length || 0)) : TYPES;
+      state.dirty = restored.length > 0;
+      setBanner(restored.length ? '已保留站內既有作品與預設文案，請確認後儲存或發布。' : '雲端內容已同步完成。', 'ok');
+    }
+
+    async function saveDraftAction() {
+      if (!flushSettingsForm()) return;
+      validateContent(state.content, false);
+      if (state.demoMode) {
+        state.draftRevision++;
+        state.dirty = false;
+        setBanner('本機體驗模式：已模擬儲存草稿 v' + state.draftRevision + '（未寫入雲端）。', 'ok');
+        showToast('模擬草稿儲存成功', 'ok');
+        return;
+      }
+      const rev = await Cloud.saveDraft(state.content, state.draftRevision);
+      state.draftRevision = rev;
+      state.dirty = false;
+      setBanner('草稿已儲存（版本 v' + rev + '），公開官網尚未變更。', 'ok');
+      showToast('草稿已儲存', 'ok');
+    }
+
+    async function publishAction() {
+      if (!flushSettingsForm()) return;
+      let pub;
+      try { pub = toPublic(state.content); }
+      catch (err) { setBanner(err.message, 'error'); showToast(err.message, 'error'); render(); return; }
+
+      const ok = await openConfirm({
+        title: '確認發布官網內容',
+        okText: '確認發布',
+        bodyHtml: `
+          <div class="card-box" style="margin-bottom:14px;">
+            <p>即將公開至正式官網：</p>
+            <p style="margin-top:8px;color:var(--purple-light);">
+              <strong>${pub.projects.length}</strong> 件作品 ·
+              <strong>${pub.awards.length}</strong> 筆競賽成果 ·
+              <strong>${pub.news.length}</strong> 則動態 ·
+              <strong>${pub.topics.length}</strong> 個探索方向
+            </p>
+          </div>
+          <p class="help-text">草稿與封存項目不會公開，系統會同步保存本次歷史版本以供還原。</p>`
+      });
+      if (!ok) return;
+
+      await runBusy(async () => {
+        if (state.demoMode) {
+          state.draftRevision++;
+          state.publicRevision++;
+          state.dirty = false;
+          setBanner('本機體驗模式：已模擬發布版本 v' + state.publicRevision + '（未寫入雲端）。', 'ok');
+          showToast('模擬發布成功', 'ok');
+          return;
+        }
+        const out = await Cloud.publish(state.content, state.draftRevision, state.publicRevision);
+        state.draftRevision = out.draftRevision;
+        state.publicRevision = out.publicRevision;
+        state.dirty = false;
+        setBanner('發布成功！正式官網將讀取版本 v' + out.publicRevision + '。', 'ok');
+        showToast('官網發布成功', 'ok');
+      });
+    }
+
+    async function saveNoteAction(publishing) {
+      if (noteBusy) return;
+      const errEl = document.getElementById('note-editor-error');
+      errEl.textContent = '';
+      try {
+        const n = validateNote(collectNote(), publishing);
+        noteBusy = true;
+        document.querySelectorAll('#note-editor-form button').forEach(b => (b.disabled = true));
+        let saved;
+        if (state.demoMode) {
+          const nowIso = new Date().toISOString();
+          saved = {
+            ...n,
+            revision: (Number(n.revision) || 0) + 1,
+            status: publishing ? 'published' : (n.live ? 'published' : 'draft'),
+            live: publishing || !!n.live,
+            publishedAt: publishing ? (n.publishedAt || nowIso) : n.publishedAt,
+            createdAt: n.createdAt || nowIso
+          };
+        } else {
+          saved = await Cloud.saveNote(n, publishing);
+        }
+        state.notes = [saved, ...state.notes.filter(x => x.id !== saved.id)];
+        noteDirty = false;
+        clearTimeout(localNoteTimer);
+        sessionStorage.removeItem('tanji-note-local');
+        document.getElementById('note-editor').close();
+        editingNote = null;
+        resetLoad('newsletter');
+        const msg = publishing ? '文章已發布至碳吉筆記。' : '文章草稿已儲存，公開版本維持不變。';
+        setBanner(msg, 'ok');
+        showToast(msg, 'ok');
+        render();
+      } catch (err) {
+        errEl.textContent = Cloud.errorMessage(err);
+      } finally {
+        noteBusy = false;
+        document.querySelectorAll('#note-editor-form button').forEach(b => (b.disabled = false));
+      }
+    }
+
+    async function openCategoryModal(id) {
+      const c = state.noteCategories.find(x => x.id === id) || {
+        id: 'cat-' + Date.now().toString(36),
+        titleZh: '', titleEn: '', order: nextOrder(state.noteCategories), archived: false
+      };
+      const res = await openFormModal({
+        title: (id ? '編輯' : '新增') + '筆記分類',
+        okText: '儲存分類',
+        fieldsHtml: `
+          <div class="form-grid">
+            ${fieldHtml('titleZh', '中文分類名稱', c.titleZh, { required: true, extra: 'maxlength="80"' })}
+            ${fieldHtml('titleEn', '英文分類名稱（選填）', c.titleEn, { extra: 'maxlength="80"' })}
+            ${fieldHtml('order', '排序', c.order, { type: 'number' })}
+            <div class="field wide">${checkHtml('archived', '停用此分類（既有文章仍保留分類名稱）', c.archived)}</div>
+          </div>`,
+        validate(data) {
+          const titleZh = String(data.titleZh || '').trim();
+          if (!titleZh) throw Error('請填寫中文分類名稱。');
+          return {
+            id: c.id,
+            titleZh,
+            titleEn: String(data.titleEn || '').trim(),
+            order: Number(data.order) || 0,
+            archived: 'archived' in data
+          };
+        }
+      });
+      if (!res) return;
+      await runBusy(async () => {
+        if (!state.demoMode) await Cloud.saveNoteCategory(res);
+        state.noteCategories = [res, ...state.noteCategories.filter(x => x.id !== res.id)];
+        showToast('筆記分類已儲存', 'ok');
+      });
+    }
+
+    /* =========================================================
+       13. 全域事件委派（點擊、表單提交、剪貼簿、拖曳）
+       ========================================================= */
+    document.addEventListener('click', async e => {
+      // 編輯器內部選取圖片/表格高亮
+      if (e.target.closest?.('.rich-editor')) {
+        highlightEditorElement(e.target);
+      }
+
+      const btn = e.target.closest('button,a');
+      if (!btn) return;
+
+      // 關閉對話框
+      if (btn.hasAttribute('data-close-editor')) { document.getElementById('editor-dialog').close(); currentRecordEditor = null; return; }
+      if (btn.hasAttribute('data-close-media')) { document.getElementById('media-picker').close(); return; }
+      if (btn.hasAttribute('data-n-close')) { await tryCloseNoteEditor(); return; }
+      if (btn.hasAttribute('data-retry-picker')) {
+        if (state.loads.media.status !== 'loading') { resetLoad('media'); ensureLoaded('media'); renderMediaPicker(); }
+        return;
+      }
+
+      // 媒體選擇器選擇項目
+      if (btn.dataset.pickMedia) {
+        const m = state.media.find(x => x.id === btn.dataset.pickMedia);
+        document.getElementById('media-picker').close();
+        if (m && mediaPickerCallback) mediaPickerCallback(m);
+        return;
+      }
+
+      // 挑選媒體填入表單欄位
+      if (btn.dataset.pickInto) {
+        const fieldName = btn.dataset.pickInto;
+        const container = btn.closest('form');
+        openMediaPicker(m => {
+          if (m.kind !== 'image') { showToast('此欄位僅支援圖片檔案', 'error'); return; }
+          const input = container?.querySelector(`[name="${fieldName}"]`);
+          if (input) {
+            input.value = m.url;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            showToast('已帶入圖片網址', 'ok');
+          }
+        });
+        return;
+      }
+
+      // 碳吉筆記編輯器工具列
+      if (btn.closest('#note-editor')) {
+        if (btn.dataset.editLanguage) {
+          noteLang = btn.dataset.editLanguage;
+          savedRange = null;
+          for (const l of ['zh', 'en']) document.getElementById('note-body-' + l).hidden = l !== noteLang;
+          document.querySelectorAll('[data-edit-language]').forEach(b => {
+            const active = b.dataset.editLanguage === noteLang;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('active', active);
+          });
+          updateNoteWordCount();
+          return;
+        }
+        if (btn.dataset.rich) { restoreSelection(); document.execCommand(btn.dataset.rich, false); rememberSelection(); markNoteDirty(); return; }
+        if (btn.dataset.block) { restoreSelection(); document.execCommand('formatBlock', false, btn.dataset.block); rememberSelection(); markNoteDirty(); return; }
+        if (btn.dataset.tableAction) { applyTableAction(btn.dataset.tableAction); return; }
+        if (btn.hasAttribute('data-upload-inline')) { document.getElementById('inline-media-file').click(); return; }
+        if (btn.hasAttribute('data-n-cover-upload')) { document.getElementById('cover-file').click(); return; }
+        if (btn.hasAttribute('data-open-media-body')) { openMediaPicker(m => insertEditorHtml(mediaHTML(m))); return; }
+
+        if (btn.hasAttribute('data-insert-link')) {
+          const res = await openFormModal({
+            title: '插入超連結',
+            okText: '插入',
+            fieldsHtml: fieldHtml('url', '完整 HTTPS 網址', 'https://', { type: 'url', wide: true, required: true }) +
+              fieldHtml('label', '顯示文字（選填，留白則套用於選取文字）', '', { wide: true }),
+            validate(data) {
+              const url = safeUrl(data.url);
+              if (!url) throw Error('請輸入有效的 HTTPS 網址。');
+              return { url, label: String(data.label || '').trim() };
+            }
+          });
+          if (res) {
+            restoreSelection();
+            if (res.label || window.getSelection().isCollapsed) {
+              insertEditorHtml(`<a href="${esc(res.url)}">${esc(res.label || res.url)}</a>`);
+            } else {
+              document.execCommand('createLink', false, res.url);
+              markNoteDirty();
+            }
+          }
+          return;
+        }
+
+        if (btn.hasAttribute('data-insert-table')) {
+          const res = await openFormModal({
+            title: '插入表格',
+            okText: '插入表格',
+            fieldsHtml: '<div class="form-grid">' +
+              fieldHtml('rows', '列數（含標題列，2–20）', '3', { type: 'number', required: true }) +
+              fieldHtml('cols', '欄數（1–10）', '3', { type: 'number', required: true }) + '</div>',
+            validate(data) {
+              const rows = Number(data.rows), cols = Number(data.cols);
+              if (!Number.isInteger(rows) || rows < 2 || rows > 20 || !Number.isInteger(cols) || cols < 1 || cols > 10) {
+                throw Error('列數須為 2–20，欄數須為 1–10。');
+              }
+              return { rows, cols };
+            }
+          });
+          if (res) {
+            const thead = '<thead><tr>' + Array.from({ length: res.cols }, () => '<th>標題</th>').join('') + '</tr></thead>';
+            const tbody = '<tbody>' + Array.from({ length: res.rows - 1 }, () => '<tr>' + Array.from({ length: res.cols }, () => '<td><br></td>').join('') + '</tr>').join('') + '</tbody>';
+            insertEditorHtml(`<table>${thead}${tbody}</table><p><br></p>`);
+          }
+          return;
+        }
+
+        if (btn.hasAttribute('data-media-url')) {
+          const res = await openFormModal({
+            title: '插入外部圖片或影片網址',
+            okText: '插入',
+            fieldsHtml: fieldHtml('url', 'HTTPS 媒體網址', 'https://', { type: 'url', wide: true, required: true }) +
+              selectHtml('kind', '媒體類型', 'image', [['image', '圖片'], ['video', '影片']], true) +
+              fieldHtml('caption', '圖說（選填）', '', { wide: true }),
+            validate(data) {
+              const url = safeUrl(data.url);
+              if (!url) throw Error('請輸入完整的 HTTPS 網址。');
+              return { url, kind: data.kind === 'video' ? 'video' : 'image', caption: String(data.caption || '').trim() };
+            }
+          });
+          if (res) insertEditorHtml(mediaHTML(res));
+          return;
+        }
+
+        if (btn.hasAttribute('data-youtube')) {
+          const res = await openFormModal({
+            title: '嵌入 YouTube 影片',
+            okText: '嵌入',
+            fieldsHtml: fieldHtml('url', 'YouTube 影片網址', '', { type: 'url', wide: true, required: true, help: '支援 youtube.com/watch?v=... 或 youtu.be/... 網址' }),
+            validate(data) {
+              const embed = youtubeEmbed(data.url);
+              if (!embed) throw Error('無法辨識此 YouTube 網址。');
+              return { embed };
+            }
+          });
+          if (res) insertEditorHtml(`<figure style="width:100%"><iframe src="${esc(res.embed)}" title="YouTube" allowfullscreen></iframe><figcaption></figcaption></figure><p><br></p>`);
+          return;
+        }
+
+        if (btn.hasAttribute('data-media-size')) {
+          const fig = activeEditorNode?.tagName === 'FIGURE'
+            ? activeEditorNode
+            : (window.getSelection()?.anchorNode?.parentElement?.closest('figure') || null);
+          if (!fig) {
+            document.getElementById('note-editor-error').textContent = '請先點擊內文中的圖片或影片區塊，再調整寬度。';
+            return;
+          }
+          document.getElementById('note-editor-error').textContent = '';
+          const res = await openFormModal({
+            title: '調整圖片／影片寬度',
+            okText: '套用寬度',
+            fieldsHtml: selectHtml('width', '顯示寬度比例', (fig.style.width || '100%').replace('%', ''), [['25', '25%（小圖）'], ['50', '50%（半欄）'], ['75', '75%（大圖）'], ['100', '100%（滿寬）']], true)
+          });
+          if (res) { fig.style.width = res.width + '%'; markNoteDirty(); }
+          return;
+        }
+
+        if (btn.hasAttribute('data-note-preview')) {
+          try {
+            const n = validateNote(collectNote(), false);
+            const d = document.getElementById('note-preview');
+            d.innerHTML =
+              '<div class="dialog-head"><h2>文章完整預覽</h2><button type="button" class="close-dialog" id="close-note-preview" aria-label="關閉預覽">×</button></div>' +
+              `<article class="dialog-body"><h1 style="font-size:30px;line-height:1.45;margin-bottom:8px;">${esc(noteText(n, 'title', noteLang) || '未命名筆記')}</h1>` +
+              `<p class="record-meta" style="margin-bottom:20px;">${esc(n.author)} · ${esc(NOTE_FORMATS[n.format]?.[0] || '')}</p>` +
+              (n.cover && safeUrl(n.cover, true) ? `<img src="${esc(safeUrl(n.cover, true))}" alt="${esc(n.coverAlt)}" style="max-height:420px;border-radius:12px;margin:0 auto 22px;">` : '') +
+              sourceHTML(n, noteLang) +
+              `<div class="note-body">${sanitizeHtml(noteText(n, 'body', noteLang))}</div></article>`;
+            d.querySelector('#close-note-preview').onclick = () => d.close();
+            d.showModal();
+          } catch (err) {
+            document.getElementById('note-editor-error').textContent = err.message;
+          }
+          return;
+        }
+      }
+
+      if (state.busy && btn.matches('[data-tab],[data-action],[data-edit],[data-archive],[data-delete-record],[data-week]')) return;
+
+      // 分頁切換
+      if (btn.dataset.tab) {
+        if (!flushSettingsForm()) return;
+        state.tab = btn.dataset.tab;
+        state.search = '';
+        state.visibility = 'all';
+        render();
+        return;
+      }
+
+      // 一般資料操作
+      if (btn.dataset.edit) { openRecordEditor(btn.dataset.edit); return; }
+      if (btn.dataset.toggleVis) {
+        const r = state.content[state.tab].find(x => x.id === btn.dataset.toggleVis);
+        if (r) {
+          r.visibility = r.visibility === 'published' ? 'draft' : 'published';
+          state.dirty = true;
+          showToast(`已將「${r.titleZh}」切換為${r.visibility === 'published' ? '公開' : '草稿'}`, 'ok');
+          render();
+        }
+        return;
+      }
+      if (btn.dataset.archive) {
+        const r = state.content[state.tab].find(x => x.id === btn.dataset.archive);
+        if (r) {
+          r.archived = !r.archived;
+          state.dirty = true;
+          showToast(r.archived ? '已加入封存草稿' : '已還原至草稿', 'ok');
+          render();
+        }
+        return;
+      }
+      if (btn.dataset.deleteRecord) {
+        const type = state.tab, id = btn.dataset.deleteRecord;
+        const r = state.content[type].find(x => x.id === id);
+        const related = type === 'projects' ? state.content.awards.filter(a => a.projectId === id) : [];
+        const ok = await openConfirm({
+          title: '刪除' + TAB_LABELS[type],
+          okText: '備份並刪除',
+          danger: true,
+          bodyHtml: `<p>確定刪除「<strong>${esc(r.titleZh)}</strong>」？</p>` +
+            (related.length ? `<p class="help-text">此操作會一併刪除 ${related.length} 筆對應的競賽成果，相關動態僅解除作品連結。</p>` : '') +
+            '<p class="help-text">為防誤刪，確認時會先自動下載一份目前草稿的 JSON 備份；刪除後仍需發布才影響公開官網。</p>'
+        });
+        if (ok) {
+          downloadJson('tanji-before-delete-' + Date.now() + '.json', { schemaVersion: 1, projectId: FIREBASE_CONFIG.projectId, content: state.content });
+          state.content = removeRecord(state.content, type, id);
+          state.dirty = true;
+          setBanner('已於草稿中刪除該筆資料，請儲存或發布。', 'ok');
+          render();
+        }
+        return;
+      }
+
+      // 還原歷史版本
+      if (btn.dataset.restoreVersion) {
+        const h = state.history.find(v => v.id === btn.dataset.restoreVersion);
+        if (!h) return;
+        const ok = await openConfirm({
+          title: '還原歷史版本至草稿',
+          bodyHtml: `<p>將以發布版本 <strong>v${h.revision}</strong> 取代目前本機草稿（公開官網不會立即變更）。</p>`,
+          okText: '確定還原'
+        });
+        if (ok) {
+          state.content = cleanContent(h.content);
+          state.dirty = true;
+          setBanner('已將版本 v' + h.revision + ' 帶入草稿，請確認後儲存或發布。', 'ok');
+          render();
+        }
+        return;
+      }
+
+      // 聯絡訊息已讀／未讀切換
+      if (btn.dataset.toggleInquiry) {
+        const id = btn.dataset.toggleInquiry, nextStatus = btn.dataset.nextStatus;
+        await runBusy(async () => {
+          if (!state.demoMode) await Cloud.setInquiryStatus(id, nextStatus);
+          const row = state.inquiries.find(x => x.id === id);
+          if (row) row.status = nextStatus;
+          showToast(nextStatus === 'read' ? '已標記為已讀' : '已標記為未讀', 'ok');
+        });
+        return;
+      }
+
+      // 碳吉筆記與媒體動作
+      if (btn.dataset.nAction) {
+        const act = btn.dataset.nAction;
+        if (act === 'reload') { const k = state.tab === 'media' ? 'media' : 'notes'; resetLoad(k); render(); }
+        if (act === 'new') openNoteEditor();
+        if (act === 'new-category') openCategoryModal();
+        if (act === 'backup') {
+          downloadJson('tanji-notes-backup-' + new Date().toISOString().slice(0, 10) + '.json', {
+            projectId: FIREBASE_CONFIG.projectId, exportedAt: new Date().toISOString(),
+            notes: state.notes, categories: state.noteCategories, media: state.media
+          });
+          showToast('已下載筆記備份 JSON', 'ok');
+        }
+        if (act === 'recover') {
+          try {
+            const raw = sessionStorage.getItem('tanji-note-local');
+            if (!raw) { showToast('目前沒有本機暫存的筆記草稿', 'info'); return; }
+            openNoteEditor(JSON.parse(raw));
+            noteDirty = true;
+          } catch { showToast('無法讀取本機暫存', 'error'); }
+        }
+        return;
+      }
+      if (btn.dataset.nEdit) { openNoteEditor(state.notes.find(n => n.id === btn.dataset.nEdit)); return; }
+      if (btn.dataset.nCategory) { openCategoryModal(btn.dataset.nCategory); return; }
+      if (btn.dataset.nUnpublish) {
+        const id = btn.dataset.nUnpublish;
+        const ok = await openConfirm({
+          title: '下架公開筆記',
+          okText: '確定下架',
+          danger: true,
+          bodyHtml: '<p>下架後讀者將無法從官網閱讀此篇筆記，文章草稿與媒體檔案仍會完整保留。</p>'
+        });
+        if (!ok) return;
+        await runBusy(async () => {
+          if (state.demoMode) {
+            const item = state.notes.find(n => n.id === id);
+            if (item) { item.live = false; item.status = 'draft'; }
+          } else {
+            await Cloud.unpublishNote(id);
+            resetLoad('notes');
+          }
+          resetLoad('newsletter');
+          showToast('筆記已下架', 'ok');
+        });
+        return;
+      }
+      if (btn.dataset.copyMedia) {
+        const m = state.media.find(x => x.id === btn.dataset.copyMedia);
+        if (m) {
+          try { await navigator.clipboard.writeText(m.url); showToast('已複製媒體網址', 'ok'); }
+          catch { setBanner('網址：' + m.url, 'info'); render(); }
+        }
+        return;
+      }
+
+      // 電子報動作
+      if (btn.dataset.week) {
+        const act = btn.dataset.week;
+        if (act === 'refresh') { resetLoad('newsletter'); render(); return; }
+        const d = state.newsletterData;
+        if (!d) return;
+        if (state.demoMode) {
+          if (act === 'test') showToast('本機體驗模式：已模擬寄出管理員測試信', 'ok');
+          if (act === 'approve') { d.issue.status = 'approved'; d.canApprove = false; showToast('本機體驗模式：已確認本週排程寄送', 'ok'); render(); }
+          if (act === 'cancel') { d.issue.status = 'draft'; d.canApprove = true; showToast('本機體驗模式：已取消本週寄送', 'ok'); render(); }
+          return;
+        }
+        await runBusy(async () => {
+          const input = { issueId: d.issue.id, revision: d.issue.revision, previewHash: d.previewHash };
+          const apiAction = { test: 'testAutomatic', approve: 'approveAutomatic', cancel: 'revokeIssue' }[act];
+          const result = await Cloud.newsletter(apiAction, input);
+          state.newsletterData = await Cloud.newsletter('automaticState', { issueId: input.issueId });
+          setBanner(result.message || '操作已完成。', 'ok');
+          showToast(result.message || '操作已完成', 'ok');
+        });
+        return;
+      }
+
+      // 主工具列動作
+      const action = btn.dataset.action;
+      if (!action) return;
+      if (action === 'enter-demo') {
+        state.demoMode = true;
+        state.content = clone(TANJI_SEED);
+        state.draftRevision = 1;
+        state.publicRevision = 1;
+        state.inquiries = [{
+          id: 'demo-inq-1', name: '林同學', email: 'example@ntpu.edu.tw', organization: '永續社團',
+          subject: '合作交流詢問（體驗範例）', message: '您好，看到碳吉的作品很受啟發，想交流永續競賽經驗。',
+          status: 'new', createdAt: new Date().toISOString()
+        }];
+        state.inquiriesLoaded = true;
+        setBanner('已進入本機體驗模式，可自由試用所有編輯器、批次匯入與介面，不會動到 Firebase 雲端資料。', 'info');
+        render();
+        return;
+      }
+      if (action === 'login') { await runBusy(() => Cloud.login()); return; }
+      if (action === 'logout') {
+        const doLogout = async () => {
+          if (state.demoMode) {
+            state.demoMode = false;
+            state.content = null;
+            state.dirty = false;
+            settingsDirty = false;
+            resetLoad('notes'); resetLoad('media'); resetLoad('newsletter');
+            setBanner('已結束本機體驗模式。', 'info');
+            render();
+            return;
+          }
+          await runBusy(async () => {
+            await Cloud.logout();
+            state.content = null;
+            state.dirty = false;
+            settingsDirty = false;
+            state.inquiries = [];
+            state.inquiriesLoaded = false;
+            resetLoad('notes'); resetLoad('media'); resetLoad('newsletter');
+            setBanner('已登出管理後台。', 'info');
+          });
+        };
+        if (state.dirty || settingsDirty) {
+          const ok = await openConfirm({
+            title: '尚有未儲存變更',
+            bodyHtml: '<p>離開將會放棄尚未儲存的本機修改，確定繼續嗎？</p>',
+            okText: '確定離開',
+            danger: true
+          });
+          if (ok) await doLogout();
+        } else {
+          await doLogout();
+        }
+        return;
+      }
+      if (action === 'new') { openRecordEditor(); return; }
+      if (action === 'quick-import') { await openQuickImportModal(); return; }
+      if (action === 'save') { await runBusy(saveDraftAction); return; }
+      if (action === 'publish') { await publishAction(); return; }
+      if (action === 'reload') {
+        if (state.dirty || settingsDirty) {
+          const ok = await openConfirm({ title: '重新載入雲端', bodyHtml: '<p>尚未儲存的本機修改將會被取代，確定重新載入？</p>', okText: '重新載入', danger: true });
+          if (!ok) return;
+        }
+        await runBusy(reloadCloud);
+        return;
+      }
+      if (action === 'seed') {
+        const seed = clone(TANJI_SEED);
+        let added = 0;
+        for (const type of TYPES) {
+          const ids = new Set(state.content[type].map(r => r.id));
+          const deleted = state.content.settings.deletedRecords?.[type] || [];
+          const fresh = seed[type].filter(r => !ids.has(r.id) && !deleted.includes(r.id));
+          state.content[type].push(...fresh);
+          added += fresh.length;
+        }
+        for (const [k, v] of Object.entries(seed.settings)) {
+          if (!state.content.settings[k]) state.content.settings[k] = v;
+        }
+        state.dirty = true;
+        const msg = added ? `已補齊 ${added} 筆內建資料至草稿（未覆蓋同 ID 資料）。` : '內建預設資料已完整存在，未新增重複項目。';
+        setBanner(msg, 'ok');
+        showToast(msg, 'ok');
+        render();
+        return;
+      }
+      if (action === 'history') {
+        await runBusy(async () => {
+          state.history = state.demoMode
+            ? [{ id: 'demo-h1', revision: 1, updatedAt: new Date().toISOString(), updatedBy: ADMIN_EMAIL, content: clone(TANJI_SEED) }]
+            : await Cloud.listHistory();
+          setBanner(state.history.length ? `已載入最近 ${state.history.length} 筆發布紀錄。` : '目前尚無發布紀錄。', 'ok');
+        });
+        return;
+      }
+      if (action === 'load-inquiries') {
+        await runBusy(async () => {
+          if (!state.demoMode) state.inquiries = await Cloud.listInquiries();
+          state.inquiriesLoaded = true;
+          setBanner('聯絡訊息已更新。', 'ok');
+        });
+        return;
+      }
+      if (action === 'export') {
+        flushSettingsForm();
+        downloadJson('tanji-backup-' + new Date().toISOString().slice(0, 10) + '.json', {
+          schemaVersion: 1, projectId: FIREBASE_CONFIG.projectId, exportedAt: new Date().toISOString(), content: state.content
+        });
+        showToast('已下載整站 JSON 備份', 'ok');
+      }
+    });
+
+    // 表單送出處理
+    document.addEventListener('submit', async e => {
+      if (e.target.id === 'editor-form') {
+        e.preventDefault();
+        try {
+          const fd = new FormData(e.target);
+          const r = { ...currentRecordEditor.record };
+          for (const [k, v] of fd.entries()) r[k] = String(v).trim();
+          r.order = Number(fd.get('order')) || 0;
+          r.visibility = fd.get('visibility');
+          if (currentRecordEditor.type === 'projects') {
+            r.featured = fd.has('featured');
+            r.tagsZh = String(fd.get('tagsZh') || '').split(/[,，\n]/).map(s => s.trim()).filter(Boolean).slice(0, 8);
+            r.tagsEn = String(fd.get('tagsEn') || '').split(/[,，\n]/).map(s => s.trim()).filter(Boolean).slice(0, 8);
+          }
+          if (currentRecordEditor.type === 'awards') r.winner = fd.has('winner');
+          if (r.url && !safeUrl(r.url)) throw Error('網址請使用完整 HTTPS 格式。');
+          if (r.image && !safeUrl(r.image, true)) throw Error('圖片請使用 HTTPS 網址或 ./assets/images/檔名。');
+
+          const list = state.content[currentRecordEditor.type];
+          if (currentRecordEditor.id) {
+            const idx = list.findIndex(x => x.id === currentRecordEditor.id);
+            if (idx >= 0) list[idx] = r;
+          } else {
+            list.push(r);
+          }
+          document.getElementById('editor-dialog').close();
+          currentRecordEditor = null;
+          state.dirty = true;
+          showToast('已套用至本機草稿', 'ok');
+          render();
+        } catch (err) {
+          document.getElementById('editor-error').textContent = err.message;
+        }
+        return;
+      }
+
+      if (e.target.id === 'settings-form') {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        for (const [k, v] of fd.entries()) state.content.settings[k] = String(v).trim();
+        settingsDirty = false;
+        state.dirty = true;
+        if (e.submitter?.value === 'save') {
+          await runBusy(saveDraftAction);
+        } else {
+          setBanner('網站設定已套用至本機草稿。', 'ok');
+          showToast('設定已套用至草稿', 'ok');
+          render();
+        }
+        return;
+      }
+
+      if (e.target.id === 'note-editor-form') {
+        e.preventDefault();
+        await saveNoteAction(e.submitter?.value === 'publish');
+      }
+    });
+
+    // 即時輸入、檔案挑選與搜尋防抖
+    let searchTimer;
+    document.addEventListener('input', e => {
+      if (e.target.closest?.('#settings-form')) settingsDirty = true;
+      if (e.target.closest?.('#note-editor-form')) markNoteDirty();
+      if (e.target.id === 'record-search') {
+        const val = e.target.value;
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.search = val;
+          render();
+          const el = document.getElementById('record-search');
+          el?.focus();
+          el?.setSelectionRange(val.length, val.length);
+        }, 220);
+      }
+      if (e.target.id === 'admin-note-query') {
+        const val = e.target.value;
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.noteSearch = val;
+          render();
+          const el = document.getElementById('admin-note-query');
+          el?.focus();
+          el?.setSelectionRange(val.length, val.length);
+        }, 220);
+      }
+    });
+
+    document.addEventListener('change', async e => {
+      if (e.target.id === 'visibility-filter') { state.visibility = e.target.value; render(); return; }
+      if (e.target.id === 'note-format') {
+        const newsBox = document.querySelector('.note-news-fields');
+        if (newsBox) newsBox.hidden = e.target.value !== 'news';
+        markNoteDirty();
+        return;
+      }
+      if (e.target.id === 'inline-media-file') { await handleMediaUpload([...e.target.files], 'body'); e.target.value = ''; return; }
+      if (e.target.id === 'cover-file') { await handleMediaUpload([...e.target.files], 'cover'); e.target.value = ''; return; }
+      if (e.target.id === 'library-upload') { await handleMediaUpload([...e.target.files], 'library'); e.target.value = ''; return; }
+
+      if (e.target.id === 'backup-file') {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+          if (file.size > 800000) throw Error('備份檔案過大。');
+          const raw = JSON.parse(await file.text());
+          if (raw.projectId && raw.projectId !== FIREBASE_CONFIG.projectId) throw Error('此備份屬於其他 Firebase 專案。');
+          const validated = validateContent(raw.content || raw, false);
+          const ok = await openConfirm({
+            title: '匯入整站備份',
+            bodyHtml: '<p>將以此備份覆蓋目前本機草稿，公開官網不會立即變更，確認繼續嗎？</p>',
+            okText: '套用備份'
+          });
+          if (ok) {
+            state.content = validated;
+            state.dirty = true;
+            setBanner('備份已帶入草稿，確認後請儲存或發布。', 'ok');
+            render();
+          }
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+        return;
+      }
+
+      if (e.target.id === 'notes-import') {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+          if (file.size > 20000000) throw Error('筆記備份檔案過大。');
+          const b = JSON.parse(await file.text());
+          if (b.projectId !== FIREBASE_CONFIG.projectId || !Array.isArray(b.notes)) throw Error('這不是本專案的筆記備份檔案。');
+          const ok = await openConfirm({
+            title: '匯入碳吉筆記備份',
+            bodyHtml: `<p>將匯入最多 ${b.notes.length} 篇筆記為草稿，不會覆蓋相同 ID 的現有文章，也不會自動發布。</p>`,
+            okText: '開始匯入'
+          });
+          if (!ok) return;
+          await runBusy(async () => {
+            let count = 0;
+            for (const n of b.notes) {
+              if (!state.notes.some(x => x.id === n.id)) {
+                const saved = state.demoMode
+                  ? { ...validateNote(n, false), revision: 1, status: 'draft', live: false }
+                  : await Cloud.saveNote({ ...n, revision: 0, live: false }, false);
+                state.notes.push(saved);
+                count++;
+              }
+            }
+            for (const c of b.categories || []) {
+              if (!state.noteCategories.some(x => x.id === c.id)) {
+                if (!state.demoMode) await Cloud.saveNoteCategory(c);
+                state.noteCategories.push(c);
+              }
+            }
+            showToast(`已匯入 ${count} 篇筆記草稿`, 'ok');
+          });
+        } catch (err) {
+          showToast(Cloud.errorMessage(err), 'error');
+        }
+      }
+    });
+
+    // 富文字編輯器剪貼簿貼上、拖曳與選區記憶
+    document.addEventListener('paste', e => {
+      if (!e.target.closest?.('.rich-editor')) return;
+      e.preventDefault();
+      rememberSelection();
+      const files = [...(e.clipboardData?.files || [])];
+      if (files.length) { handleMediaUpload(files, 'body'); return; }
+      const html = e.clipboardData?.getData('text/html');
+      insertEditorHtml(html || esc(e.clipboardData?.getData('text/plain') || '').replace(/\n/g, '<br>'));
+    });
+
+    document.addEventListener('drop', e => {
+      if (!e.target.closest?.('.rich-editor')) return;
+      e.preventDefault();
+      rememberSelection();
+      const files = [...(e.dataTransfer?.files || [])];
+      if (files.length) handleMediaUpload(files, 'body');
+      else insertEditorHtml(e.dataTransfer?.getData('text/html') || esc(e.dataTransfer?.getData('text/plain') || ''));
+    });
+
+    document.addEventListener('selectionchange', rememberSelection);
+    document.addEventListener('pointerdown', e => {
+      if (e.target.closest('.rich-toolbar')) { rememberSelection(); e.preventDefault(); }
+    });
+
+    window.addEventListener('beforeunload', e => {
+      if (state.dirty || settingsDirty || noteDirty || noteBusy) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    /* =========================================================
+       14. 啟動與 Firebase 登入監聽
+       ========================================================= */
+    render();
+    Cloud.watchAuth(async user => {
+      state.ready = true;
+      state.user = user;
+      if (state.demoMode) return;
+      if (!user) {
+        state.content = null;
+        state.dirty = false;
+        settingsDirty = false;
+        state.inquiries = [];
+        state.inquiriesLoaded = false;
+        resetLoad('notes'); resetLoad('media'); resetLoad('newsletter');
+        setBanner('請使用指定的 Google 管理員帳號登入，或先點選下方按鈕在本機體驗新版後台。', 'info');
+        render();
+        return;
+      }
+      if (!Cloud.isAdmin(user)) {
+        setBanner('此 Google 帳號沒有管理員權限，請登出後切換帳號。', 'error');
+        render();
+        return;
+      }
+      try {
+        await reloadCloud();
+      } catch (err) {
+        setBanner(Cloud.errorMessage(err), 'error');
+      }
+      render();
+    }).catch(err => {
+      state.ready = false;
+      setBanner(Cloud.errorMessage(err), 'error');
+      render();
+    });
+  })();
+  </script>
+</body>
+</html>
